@@ -42,6 +42,14 @@ button{font:inherit;color:inherit;cursor:pointer}
 .hero h1{font-size:clamp(46px,10vw,68px)}
 .handle{color:var(--acc);font-weight:800}
 .bio{font-size:18px;max-width:34em;margin:18px 0 0;color:#e4dcf5}
+.subs{margin-top:26px}
+.subs h2{font-size:clamp(22px,5.5vw,30px);margin-bottom:14px}
+.subs-list{display:grid;gap:14px;padding-bottom:6px}
+.sub{display:flex;align-items:center;gap:12px;min-height:60px;padding:0 20px;border-radius:16px;background:var(--acc);color:var(--dark);border:2.5px solid #000;box-shadow:0 5px 0 var(--accd),0 6px 0 #000;text-decoration:none;font-weight:800;font-size:18px;transition:transform .08s,box-shadow .08s}
+.sub svg{width:26px;height:26px;fill:var(--dark);flex:none}
+.sub .n{margin-left:auto;font:400 22px/1 "Luckiest Guy",sans-serif;letter-spacing:.03em;padding-top:3px}
+.sub .n small{font:700 12px Manrope,sans-serif;margin-left:6px;letter-spacing:0;vertical-align:3px}
+.sub:active{transform:translateY(5px);box-shadow:0 0 0 var(--accd),0 1px 0 #000}
 .socials{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
 .soc{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;background:var(--card);border:1px solid var(--line);text-decoration:none;font-weight:700;transition:transform .15s,background .15s}
 .soc:hover{transform:translateY(-2px);background:#2f2840}
@@ -62,8 +70,8 @@ button{font:inherit;color:inherit;cursor:pointer}
         </div>
       </div>
       <p class="bio">Parlo di carte Pokémon e altre cose nerd: aperture, prezzi, news dal mondo TCG e scambi a mano con la community.</p>
+      <div class="subs"><h2>Iscriviti ai miei <em>canali social</em></h2><div class="subs-list" id="subs"></div></div>
       <div class="socials" id="socials"></div>
-      <a class="cta" id="subCta" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg>Iscriviti al canale</a>
     </div>
   </div>
 </header>
@@ -189,9 +197,9 @@ section{padding:52px 0}
 .gava.logo{width:72px;height:72px;background:#fff;border:3px solid var(--acc2)}
 .group h3{font-size:21px}
 .group .tag{font-size:13px;color:#7fd3ff;font-weight:700}
-.mem{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;padding:6px 12px 6px 10px;border-radius:999px;background:var(--acc);color:var(--dark);border:2px solid #000;box-shadow:0 3px 0 #000;font-weight:800;font-size:14px}
-.mem svg{width:18px;height:18px;fill:var(--dark)}
-.mem b{font:400 18px/1 "Luckiest Guy",sans-serif;letter-spacing:.03em;padding-top:2px}
+.mem{display:flex;align-items:center;gap:7px;color:var(--mute);font-size:14px;font-weight:600;margin-top:-4px}
+.mem svg{width:17px;height:17px;fill:var(--mute)}
+.mem b{color:#fff;font-weight:800}
 .group p{margin:0;color:var(--mute)}
 .join{margin-top:auto;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border-radius:12px;background:#2aa1da;color:#fff;font-weight:800;text-decoration:none}
 .join svg{width:20px;height:20px;fill:#fff}
@@ -348,13 +356,14 @@ const PL = {yt:"YouTube", tt:"TikTok", ig:"Instagram"};
 /* --- hero --- */
 const ava = $("#ava");
 if (CONFIG.avatar){ const im=new Image(); im.alt="Foto profilo di Miliard"; im.onload=()=>{ava.innerHTML="";ava.append(im)}; im.src=CONFIG.avatar; }
-$("#socials").innerHTML = [
-  ["youtube","YouTube",L.youtube],["tiktok","TikTok",L.tiktok],["instagram","Instagram",L.instagram]
-].map(([k,n,h])=>`<a class="soc" href="${esc(h)}" target="_blank" rel="noopener">${ICON[k]}${n}${CONFIG.stats[k]?` <b>${esc(CONFIG.stats[k])}</b>`:""}</a>`).join("")
- + `<a class="soc" href="#community">${ICON.telegram}Telegram</a>`
- + `<a class="soc" href="${esc(L.vinted)}" target="_blank" rel="noopener">${ICON.vinted}Vinted</a>`
+$("#subs").innerHTML = [
+  ["youtube","YouTube",L.youtube,"iscritti"],["tiktok","TikTok",L.tiktok,"follower"],["instagram","Instagram",L.instagram,"follower"]
+].map(([k,n,h,u])=>`<a class="sub" href="${esc(h)}" target="_blank" rel="noopener">${ICON[k]}${n}${CONFIG.stats[k]?`<span class="n">${esc(CONFIG.stats[k])}<small>${u}</small></span>`:""}</a>`).join("");
+$("#socials").innerHTML =
+   `<a class="soc" href="#community">${ICON.telegram}Gruppi Telegram</a>`
+ + `<a class="soc" href="#shop">${ICON.vinted}Vinted</a>`
  + `<a class="soc" href="#collab">${ICON.mail}Collab</a>`;
-$("#subCta").href = L.youtube; $("#ytMore").href = $("#ytMore2").href = L.youtube.replace(/\?.*/,"") + "/videos";
+$("#ytMore").href = $("#ytMore2").href = L.youtube.replace(/\?.*/,"") + "/videos";
 
 
 /* --- card video --- */
@@ -578,8 +587,8 @@ const vOf = el => { const c=el.closest(".short"); if(c) return shorts[+c.dataset
 document.addEventListener("click",e=>{
   const t=e.target.closest("a,button"); if(!t) return;
   const txt=t.textContent.trim().replace(/\s+/g," ");
-  if (t.matches("#subCta")) return track("CTA Iscriviti YouTube");
-  if (t.matches(".soc")) return track("Social: "+txt.replace(/\s[\d.,]+k?$/,""));
+  if (t.matches(".sub")) return track("Iscriviti: "+t.firstChild.nextSibling.textContent.trim());
+  if (t.matches(".soc")) return track("Chip: "+txt);
   if (t.matches("#ytMore")) return track("Tutti i video YouTube");
   if (t.matches("#ytMore2")) return track("Tutti i video YouTube (sotto i video)");
   if (t.matches(".pcard")) return track("Piattaforma: "+txt.replace(" →",""));

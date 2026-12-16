@@ -119,10 +119,8 @@ section{padding:52px 0}
 .frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .play{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(transparent 50%,#0009)}
 .play i{width:64px;height:64px;border-radius:50%;background:var(--acc);border:2px solid #000;display:grid;place-items:center;box-shadow:0 8px 24px #0007}
-.vid .play{background:none}
-.vid .play i{opacity:.45;transform:scale(.85);transition:opacity .2s,transform .2s}
-.vid .frame:hover .play i,.vid .frame:focus-visible .play i{opacity:1;transform:none}
-.ctawrap{display:flex;justify-content:center;margin-top:26px}
+.ctawrap{display:flex;margin-top:26px}
+.ctawrap .cta{width:100%;justify-content:center;margin-top:0}
 .play i::before{content:"";border-left:20px solid var(--dark);border-block:12px solid transparent;margin-left:5px}
 .vid .meta{padding:12px 14px 14px}
 .vid h3{font:700 16px/1.35 Manrope,sans-serif}
@@ -149,9 +147,9 @@ section{padding:52px 0}
 .tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
 .tab{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:transparent;font-weight:700;color:var(--mute)}
 .tab[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.rail{display:flex;gap:0;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;padding:34px calc(50vw - min(105px,29vw)) 70px;margin-inline:calc(50% - 50vw);scrollbar-width:none;perspective:1100px;outline:0}
+.rail{display:flex;gap:0;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;--cw:min(86vw,calc((100vh - 220px) * .5625),420px);--cw:min(86vw,calc((100svh - 220px) * .5625),420px);padding:34px calc(50vw - var(--cw) / 2) 70px;margin-inline:calc(50% - 50vw);scrollbar-width:none;perspective:1100px;outline:0}
 .rail::-webkit-scrollbar{display:none}
-.short{flex:0 0 min(210px,58vw);margin-left:calc(min(210px,58vw) * -.42);scroll-snap-align:center;position:relative;padding:5px;border-radius:18px;background:var(--holo);box-shadow:0 18px 40px #000a;transform-origin:50% 115%;transition:transform .12s linear,filter .12s linear;will-change:transform}
+.short{flex:0 0 var(--cw);margin-left:calc(var(--cw) * -.42);scroll-snap-stop:always;scroll-snap-align:center;position:relative;padding:5px;border-radius:18px;background:var(--holo);box-shadow:0 18px 40px #000a;transform-origin:50% 115%;transition:transform .12s linear,filter .12s linear;will-change:transform}
 .short:first-child{margin-left:0}
 .short.on{box-shadow:0 24px 60px #000c,0 0 0 2px #fff3}
 .short.on .frame::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 35%,#ffffff40 48%,transparent 60%);background-size:260% 100%;animation:shine 3.5s ease-in-out infinite}
@@ -404,9 +402,9 @@ function socialLinks(v){
   ;
 }
 
-/* anteprima: quando la sezione è sullo schermo, la carta al centro parte da sola per 10 secondi
+/* anteprima: quando la sezione è sullo schermo, la carta al centro parte da sola per 25 secondi
    con l'audio (se il browser lo permette), poi compaiono i pulsanti dei social */
-const PREVIEW_SEC = 10;
+const PREVIEW_SEC = 25;
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 let active=null, settle=0, timer=0, inView=false;
 /* i browser bloccano l'audio automatico finché la persona non ha toccato la pagina almeno una volta */

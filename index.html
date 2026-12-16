@@ -373,10 +373,12 @@ function vidCard(v, cls){
   const thumb = v.cover ? `<img loading="lazy" alt="" src="${esc(v.cover)}">` : v.kind==="yt" ? `<img loading="lazy" alt="" src="https://i.ytimg.com/vi/${v.id}/${v.short?"oar2":"hqdefault"}.jpg" onerror="if(this.dataset.f){this.remove()}else{this.dataset.f=1;this.src='https://i.ytimg.com/vi/${v.id}/hqdefault.jpg'}">` : "";
   const big = v.cover ? "" : v.kind==="ig" ? `<span class="big">Reel<br>Instagram</span>` : v.kind==="tt" ? `<span class="big">TikTok</span>` : "";
   return `<article class="${cls}" data-p="${v.kind}"${cls==="short"?` data-i="${shorts.indexOf(v)}"`:""}>
-    <button class="frame ${v.kind}" type="button" data-src="${esc(embedSrc(v))}" aria-label="Riproduci: ${esc(v.title||"video "+PL[v.kind])}">
-      ${thumb}${big}${cls==="short"?`<span class="lbl">${PL[v.kind]}</span>`:""}<span class="play"><i></i></span>${cls==="short"?`<span class="bar"><i></i></span>`:""}
-    </button>${cls==="short"?`<button class="snd" type="button" aria-label="Attiva l'audio">🔊 Audio</button><div class="ov">${socialLinks(v)}</div>`:""}
-    <div class="meta"><h3 data-t>${esc(v.title || (cls==="short"?"Guarda su "+PL[v.kind]:"Video YouTube"))}</h3>${cls==="vid"?`<div class="src"><a href="${esc(v.url)}" target="_blank" rel="noopener">Apri su YouTube</a></div>`:""}</div>
+    ${cls==="vid"
+      ? `<a class="frame yt" href="${esc(v.url)}" target="_blank" rel="noopener" data-vid="${esc(v.id)}" aria-label="Guarda su YouTube: ${esc(v.title||"video")}">${thumb}<span class="play"><i></i></span></a>`
+      : `<button class="frame ${v.kind}" type="button" data-src="${esc(embedSrc(v))}" aria-label="Guarda: ${esc(v.title||"video "+PL[v.kind])}">
+      ${thumb}${big}<span class="lbl">${PL[v.kind]}</span><span class="play"><i></i></span><span class="bar"><i></i></span>
+    </button>`}${cls==="short"?`<button class="snd" type="button" aria-label="Attiva l'audio">🔊 Audio</button><div class="ov">${socialLinks(v)}</div>`:""}
+    <div class="meta"><h3 data-t>${esc(v.title || (cls==="short"?"Guarda su "+PL[v.kind]:"Video YouTube"))}</h3>${cls==="vid"?`<div class="src"><a href="${esc(v.url)}" target="_blank" rel="noopener">Guarda su YouTube</a></div>`:""}</div>
   </article>`;
 }
 
@@ -407,14 +409,13 @@ function socialLinks(v){
 const PREVIEW_SEC = 25;
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 let active=null, settle=0, timer=0, inView=false;
-/* i browser bloccano l'audio automatico finché la persona non ha toccato la pagina almeno una volta */
-let soundOn = !!(navigator.userActivation && navigator.userActivation.hasBeenActive);
-addEventListener("pointerdown",()=>{ if(!soundOn){ soundOn=true; setTimeout(()=>unmute(active),50); } },{capture:true});
-addEventListener("keydown",()=>{ soundOn=true; },{capture:true});
+/* i browser fanno partire da soli solo i video muti: l'anteprima parte sempre muta,
+   l'audio si accende col pulsante 🔊 (poi resta acceso anche per le carte successive) */
+let soundOn = false;
 function ytCmd(pv,func,args=[]){ try{ pv.contentWindow.postMessage(JSON.stringify({event:"command",func,args}),"*"); }catch(_){} }
 function unmute(card){
   const pv=card?.querySelector(".pv"); if(!pv||!soundOn) return;
-  [0,300,800,1500].forEach(t=>setTimeout(()=>{ ytCmd(pv,"unMute"); ytCmd(pv,"setVolume",[100]); },t));
+  [0,300,800,1500].forEach(t=>setTimeout(()=>{ ytCmd(pv,"unMute"); ytCmd(pv,"setVolume",[100]); ytCmd(pv,"playVideo"); },t));
   card.classList.remove("muted");
 }
 function stopPreview(card){
@@ -429,11 +430,11 @@ function startPreview(card){
   card.style.setProperty("--t", PREVIEW_SEC+"s");
   if (ytId && !calm){
     const pv=document.createElement("iframe"); pv.className="pv"; pv.allow="autoplay; encrypted-media"; pv.tabIndex=-1; pv.title="Anteprima";
-    pv.src=`https://www.youtube-nocookie.com/embed/${ytId}?autoplay=1&mute=${soundOn?0:1}&enablejsapi=1&controls=0&playsinline=1&loop=1&playlist=${ytId}&modestbranding=1&rel=0&origin=${encodeURIComponent(location.origin)}`;
+    pv.src=`https://www.youtube-nocookie.com/embed/${ytId}?autoplay=1&mute=1&enablejsapi=1&controls=0&playsinline=1&loop=1&playlist=${ytId}&modestbranding=1&rel=0&origin=${encodeURIComponent(location.origin)}`;
     pv.onload=()=>{ try{ pv.contentWindow.postMessage(JSON.stringify({event:"listening"}),"*"); }catch(_){}
-      setTimeout(()=>pv.classList.add("in"),600); if(soundOn) unmute(card); };
+      setTimeout(()=>pv.classList.add("in"),600); if(soundOn) setTimeout(()=>unmute(card),1200); };
     f.append(pv);
-    if(!soundOn) card.classList.add("muted");
+    card.classList.add("muted");
   }
   card.classList.add("live");
   timer=setTimeout(()=>{ card.classList.add("pick"); stopPreview(card); }, PREVIEW_SEC*1000);
@@ -566,7 +567,7 @@ if (CONFIG.umamiId){
 }
 function track(name, data){ try{ window.umami && umami.track(name, data); }catch(_){} }
 const vOf = el => { const c=el.closest(".short"); if(c) return shorts[+c.dataset.i];
-  const f=el.closest(".vid")?.querySelector(".frame"); return f ? longs.find(v=>f.dataset.src===embedSrc(v)) : null; };
+  const f=el.closest(".vid")?.querySelector(".frame"); return f ? longs.find(v=>v.id===f.dataset.vid) : null; };
 document.addEventListener("click",e=>{
   const t=e.target.closest("a,button"); if(!t) return;
   const txt=t.textContent.trim().replace(/\s+/g," ");
@@ -584,7 +585,7 @@ document.addEventListener("click",e=>{
   if (t.matches(".ov a")) { const v=vOf(t); return track("Short: apri su "+txt.replace(/(video|profilo)$/,"").trim(), {titolo:v?.title||"", tipo:/profilo$/.test(txt)?"profilo":"video"}); }
   if (t.matches(".snd")) return track("Short: attiva audio");
   if (t.matches(".frame")) { const v=vOf(t); if(!v) return;
-    return t.closest(".short") ? track("Short: tocco carta", {titolo:v.title||""}) : track("Video lungo: play", {titolo:v.title||""}); }
+    return t.closest(".short") ? track("Short: tocco carta", {titolo:v.title||""}) : track("Video lungo: apri su YouTube", {titolo:v.title||""}); }
   if (t.matches(".src a")) { const v=vOf(t); return track("Video lungo: apri su YouTube", {titolo:v?.title||""}); }
 }, true);
 

@@ -50,6 +50,13 @@ button{font:inherit;color:inherit;cursor:pointer}
 .sub .n{margin-left:auto;font:400 22px/1 "Luckiest Guy",sans-serif;letter-spacing:.03em;padding-top:3px}
 .sub .n small{font:700 12px Manrope,sans-serif;margin-left:6px;letter-spacing:0;vertical-align:3px}
 .sub:active{transform:translateY(5px);box-shadow:0 0 0 var(--accd),0 1px 0 #000}
+.sub.youtube,.sub.tiktok,.sub.instagram{color:#fff}
+.sub.youtube svg,.sub.tiktok svg,.sub.instagram svg{fill:#fff}
+.sub.youtube{background:#ff0033;box-shadow:0 5px 0 #a3001f,0 6px 0 #000}
+.sub.tiktok{background:#111;box-shadow:-3px 5px 0 #25f4ee,3px 5px 0 #fe2c55,0 6px 0 #000}
+.sub.instagram{background:linear-gradient(100deg,#feda75 -10%,#fa7e1e 18%,#d62976 50%,#962fbf 78%,#4f5bd5 105%);box-shadow:0 5px 0 #6a1f7a,0 6px 0 #000}
+.sub.youtube:active,.sub.tiktok:active,.sub.instagram:active{box-shadow:0 1px 0 #000}
+.sub .n,.sub span{text-shadow:none}
 .socials{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
 .soc{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;background:var(--card);border:1px solid var(--line);text-decoration:none;font-weight:700;transition:transform .15s,background .15s}
 .soc:hover{transform:translateY(-2px);background:#2f2840}
@@ -358,7 +365,7 @@ const ava = $("#ava");
 if (CONFIG.avatar){ const im=new Image(); im.alt="Foto profilo di Miliard"; im.onload=()=>{ava.innerHTML="";ava.append(im)}; im.src=CONFIG.avatar; }
 $("#subs").innerHTML = [
   ["youtube","YouTube",L.youtube,"iscritti"],["tiktok","TikTok",L.tiktok,"follower"],["instagram","Instagram",L.instagram,"follower"]
-].map(([k,n,h,u])=>`<a class="sub" href="${esc(h)}" target="_blank" rel="noopener">${ICON[k]}${n}${CONFIG.stats[k]?`<span class="n">${esc(CONFIG.stats[k])}<small>${u}</small></span>`:""}</a>`).join("");
+].map(([k,n,h,u])=>`<a class="sub ${k}" href="${esc(h)}" target="_blank" rel="noopener">${ICON[k]}${n}${CONFIG.stats[k]?`<span class="n">${esc(CONFIG.stats[k])}<small>${u}</small></span>`:""}</a>`).join("");
 $("#socials").innerHTML =
    `<a class="soc" href="#community">${ICON.telegram}Gruppi Telegram</a>`
  + `<a class="soc" href="#shop">${ICON.vinted}Vinted</a>`

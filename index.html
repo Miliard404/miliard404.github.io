@@ -119,6 +119,10 @@ section{padding:52px 0}
 .frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .play{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(transparent 50%,#0009)}
 .play i{width:64px;height:64px;border-radius:50%;background:var(--acc);border:2px solid #000;display:grid;place-items:center;box-shadow:0 8px 24px #0007}
+.vid .play{background:none}
+.vid .play i{opacity:.45;transform:scale(.85);transition:opacity .2s,transform .2s}
+.vid .frame:hover .play i,.vid .frame:focus-visible .play i{opacity:1;transform:none}
+.ctawrap{display:flex;justify-content:center;margin-top:26px}
 .play i::before{content:"";border-left:20px solid var(--dark);border-block:12px solid transparent;margin-left:5px}
 .vid .meta{padding:12px 14px 14px}
 .vid h3{font:700 16px/1.35 Manrope,sans-serif}
@@ -135,6 +139,7 @@ section{padding:52px 0}
       <a class="more" id="ytMore" href="#" target="_blank" rel="noopener">Tutti i video →</a>
     </div>
     <div id="longBox"></div>
+    <div class="ctawrap"><a class="cta" id="ytMore2" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg>Tutti i video</a></div>
   </div>
 </section>
 
@@ -169,7 +174,8 @@ section{padding:52px 0}
 .ov svg{width:20px;height:20px;fill:#fff;flex:none}
 .ov small{margin-left:auto;font-weight:600;font-size:11px;opacity:.8}
 .ov .o-yt{background:#e62117}.ov .o-tt{background:linear-gradient(120deg,#25f4ee -40%,#111 30%,#111 70%,#fe2c55 140%)}.ov .o-ig{background:linear-gradient(120deg,#fa7e1e,#d62976 50%,#962fbf)}
-.ov .here{background:#fff2;justify-content:center;font-size:14px}
+.snd{position:absolute;right:16px;top:16px;z-index:4;display:none;align-items:center;gap:6px;min-height:36px;padding:0 12px;border-radius:999px;border:2px solid #000;background:var(--acc);color:var(--dark);font-weight:800;font-size:13px}
+.short.live.muted .snd{display:inline-flex}
 .railnav{display:flex;gap:8px;justify-content:center;margin-top:-40px;position:relative}
 .railnav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:18px}
 .platforms{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
@@ -360,7 +366,7 @@ $("#socials").innerHTML = [
  + `<a class="soc" href="#community">${ICON.telegram}Telegram</a>`
  + `<a class="soc" href="${esc(L.vinted)}" target="_blank" rel="noopener">${ICON.vinted}Vinted</a>`
  + `<a class="soc" href="#collab">${ICON.mail}Collab</a>`;
-$("#subCta").href = L.youtube; $("#ytMore").href = L.youtube.replace(/\?.*/,"") + "/videos";
+$("#subCta").href = L.youtube; $("#ytMore").href = $("#ytMore2").href = L.youtube.replace(/\?.*/,"") + "/videos";
 $("#holoStats").innerHTML = [["YouTube","youtube"],["TikTok","tiktok"],["Instagram","instagram"]]
   .filter(([,k])=>CONFIG.stats[k]).map(([n,k])=>`<div><span>${n}</span><b>${esc(CONFIG.stats[k])}</b></div>`).join("");
 
@@ -371,7 +377,7 @@ function vidCard(v, cls){
   return `<article class="${cls}" data-p="${v.kind}"${cls==="short"?` data-i="${shorts.indexOf(v)}"`:""}>
     <button class="frame ${v.kind}" type="button" data-src="${esc(embedSrc(v))}" aria-label="Riproduci: ${esc(v.title||"video "+PL[v.kind])}">
       ${thumb}${big}${cls==="short"?`<span class="lbl">${PL[v.kind]}</span>`:""}<span class="play"><i></i></span>${cls==="short"?`<span class="bar"><i></i></span>`:""}
-    </button>${cls==="short"?`<div class="ov">${socialLinks(v)}</div>`:""}
+    </button>${cls==="short"?`<button class="snd" type="button" aria-label="Attiva l'audio">🔊 Audio</button><div class="ov">${socialLinks(v)}</div>`:""}
     <div class="meta"><h3 data-t>${esc(v.title || (cls==="short"?"Guarda su "+PL[v.kind]:"Video YouTube"))}</h3>${cls==="vid"?`<div class="src"><a href="${esc(v.url)}" target="_blank" rel="noopener">Apri su YouTube</a></div>`:""}</div>
   </article>`;
 }
@@ -395,32 +401,51 @@ function socialLinks(v){
            ["tt","tiktok","TikTok", v.kind==="tt"?v.url:(v.tiktok||L.tiktok), v.kind==="tt"||v.tiktok],
            ["ig","instagram","Instagram", v.kind==="ig"?v.url:(v.instagram||L.instagram), v.kind==="ig"||v.instagram]];
   return `<p>Guardalo su</p>` + o.map(([c,i,n,h,d])=>`<a class="o-${c}" href="${esc(h)}" target="_blank" rel="noopener">${ICON[i]}${n}<small>${d?"video":"profilo"}</small></a>`).join("")
-    + `<button class="here" type="button">▶ Guarda qui</button>`;
+  ;
 }
 
-/* anteprima: la carta al centro parte da sola (muta) per qualche secondo, poi compaiono i pulsanti */
-const PREVIEW_SEC = 5;
+/* anteprima: quando la sezione è sullo schermo, la carta al centro parte da sola per 10 secondi
+   con l'audio (se il browser lo permette), poi compaiono i pulsanti dei social */
+const PREVIEW_SEC = 10;
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-let active=null, settle=0, timer=0;
+let active=null, settle=0, timer=0, inView=false;
+/* i browser bloccano l'audio automatico finché la persona non ha toccato la pagina almeno una volta */
+let soundOn = !!(navigator.userActivation && navigator.userActivation.hasBeenActive);
+addEventListener("pointerdown",()=>{ if(!soundOn){ soundOn=true; setTimeout(()=>unmute(active),50); } },{capture:true});
+addEventListener("keydown",()=>{ soundOn=true; },{capture:true});
+function ytCmd(pv,func,args=[]){ try{ pv.contentWindow.postMessage(JSON.stringify({event:"command",func,args}),"*"); }catch(_){} }
+function unmute(card){
+  const pv=card?.querySelector(".pv"); if(!pv||!soundOn) return;
+  [0,300,800,1500].forEach(t=>setTimeout(()=>{ ytCmd(pv,"unMute"); ytCmd(pv,"setVolume",[100]); },t));
+  card.classList.remove("muted");
+}
 function stopPreview(card){
   if(!card) return; clearTimeout(timer);
-  card.querySelector(".pv")?.remove(); card.classList.remove("live");
+  card.querySelector(".pv")?.remove(); card.classList.remove("live","muted");
 }
 function startPreview(card){
   if (active && active!==card){ stopPreview(active); active.classList.remove("pick"); }
-  active=card; if(!card || card.classList.contains("pick")) return;
+  active=card; if(!card || !inView || card.classList.contains("pick")) return;
   const v=shorts[+card.dataset.i]; const f=card.querySelector(".frame[data-src]"); if(!v||!f) return;
   const ytId = v.kind==="yt" ? v.id : (v.youtube && parse(v.youtube)?.id);
   card.style.setProperty("--t", PREVIEW_SEC+"s");
   if (ytId && !calm){
     const pv=document.createElement("iframe"); pv.className="pv"; pv.allow="autoplay; encrypted-media"; pv.tabIndex=-1; pv.title="Anteprima";
-    pv.src=`https://www.youtube-nocookie.com/embed/${ytId}?autoplay=1&mute=1&controls=0&playsinline=1&loop=1&playlist=${ytId}&modestbranding=1&rel=0`;
-    pv.onload=()=>setTimeout(()=>pv.classList.add("in"),600);
+    pv.src=`https://www.youtube-nocookie.com/embed/${ytId}?autoplay=1&mute=${soundOn?0:1}&enablejsapi=1&controls=0&playsinline=1&loop=1&playlist=${ytId}&modestbranding=1&rel=0&origin=${encodeURIComponent(location.origin)}`;
+    pv.onload=()=>{ try{ pv.contentWindow.postMessage(JSON.stringify({event:"listening"}),"*"); }catch(_){}
+      setTimeout(()=>pv.classList.add("in"),600); if(soundOn) unmute(card); };
     f.append(pv);
+    if(!soundOn) card.classList.add("muted");
   }
   card.classList.add("live");
   timer=setTimeout(()=>{ card.classList.add("pick"); stopPreview(card); }, PREVIEW_SEC*1000);
 }
+/* parte solo quando la sezione Shorts è ben visibile; se esci, si ferma e riparte al ritorno */
+new IntersectionObserver(([en])=>{
+  inView = en.isIntersecting;
+  if (inView){ const c=document.querySelector("#rail .short.on:not([hidden])"); if(active){ active.classList.remove("pick"); } active=null; startPreview(c); }
+  else if (active){ stopPreview(active); active.classList.remove("pick"); active=null; }
+},{threshold:.6}).observe($("#shortBox"));
 
 /* carte a ventaglio: ogni video si inclina in base alla distanza dal centro */
 function tilt(rail){
@@ -435,7 +460,7 @@ function tilt(rail){
     el.classList.toggle("on",a<.5);
   });
   clearTimeout(settle);
-  settle=setTimeout(()=>{ const c=rail.querySelector(".short.on:not([hidden])"); if(c!==active) startPreview(c); },450);
+  settle=setTimeout(()=>{ if(!inView) return; const c=rail.querySelector(".short.on:not([hidden])"); if(c!==active) startPreview(c); },450);
 }
 function renderShorts(){
   if (shorts.length){
@@ -507,10 +532,7 @@ function play(f){
   f.innerHTML=""; f.append(ifr); f.removeAttribute("data-src");
 }
 document.addEventListener("click",e=>{
-  if (e.target.closest(".ov .here")){
-    const card=e.target.closest(".short"); stopPreview(card); card.classList.remove("pick");
-    const f=card.querySelector(".frame[data-src]"); if(f) play(f); return;
-  }
+  if (e.target.closest(".snd")){ soundOn=true; unmute(active); return; }
   const f=e.target.closest(".frame[data-src]"); if(!f) return;
   const card=f.closest(".short");
   if (card){ stopPreview(card); card.classList.add("pick"); return; }   // tocco: mostra subito i pulsanti
@@ -553,6 +575,7 @@ document.addEventListener("click",e=>{
   if (t.matches("#subCta")) return track("CTA Iscriviti YouTube");
   if (t.matches(".soc")) return track("Social: "+txt.replace(/\s[\d.,]+k?$/,""));
   if (t.matches("#ytMore")) return track("Tutti i video YouTube");
+  if (t.matches("#ytMore2")) return track("Tutti i video YouTube (sotto i video)");
   if (t.matches(".pcard")) return track("Piattaforma: "+txt.replace(" →",""));
   if (t.matches(".join")) return track("Telegram: "+t.closest(".group").querySelector("h3").textContent);
   if (t.matches("#vintedBtn")) return track("Vinted");
@@ -561,7 +584,7 @@ document.addEventListener("click",e=>{
   if (t.matches(".nav a")) return track("Menu: "+txt);
   if (t.matches(".tab")) return track("Filtro shorts: "+txt);
   if (t.matches(".ov a")) { const v=vOf(t); return track("Short: apri su "+txt.replace(/(video|profilo)$/,"").trim(), {titolo:v?.title||"", tipo:/profilo$/.test(txt)?"profilo":"video"}); }
-  if (t.matches(".ov .here")) { const v=vOf(t); return track("Short: guarda sul sito", {titolo:v?.title||""}); }
+  if (t.matches(".snd")) return track("Short: attiva audio");
   if (t.matches(".frame")) { const v=vOf(t); if(!v) return;
     return t.closest(".short") ? track("Short: tocco carta", {titolo:v.title||""}) : track("Video lungo: play", {titolo:v.title||""}); }
   if (t.matches(".src a")) { const v=vOf(t); return track("Video lungo: apri su YouTube", {titolo:v?.title||""}); }

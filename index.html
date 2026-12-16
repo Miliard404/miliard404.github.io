@@ -287,7 +287,9 @@ const CONFIG = {
     { url:"https://www.youtube.com/watch?v=5zfjO8C117o", title:"Ho chiesto ai VENDITORI cosa comprare ORA tra le carte Pokémon | TCG Nexus – Parte 1" },
   ],
 
-  // SHORTS YOUTUBE salvati (stessa logica: riserva se l'automatico non risponde)
+  // SHORTS YOUTUBE salvati (stessa logica: riserva se l'automatico non risponde).
+  // Se lo stesso video è anche su TikTok/Instagram aggiungi tiktok:"link" e instagram:"link":
+  // i pulsanti sopra la carta porteranno dritti a quel video invece che al profilo.
   ytShortsSaved: [
     { url:"https://www.youtube.com/shorts/gaht-J6HFGE", title:"I valori delle chase card di Scarlatto e Violetto pt.1 🔥" },
     { url:"https://www.youtube.com/shorts/FBbAyGjIEeU", title:"Pokémon o One Piece? Qual è il vero simbolo culturale?" },
@@ -486,7 +488,8 @@ if (CONFIG.youtubeChannelId){
   fetch("https://api.rss2json.com/v1/api.json?rss_url=" + encodeURIComponent(feed))
     .then(r=>r.json()).then(d=>{
       if (d.status!=="ok" || !d.items?.length) return;
-      const items = d.items.map(it=>({...parse(it.link), title:it.title, url:it.link})).filter(v=>v.kind==="yt");
+      const saved = new Map([...CONFIG.ytShortsSaved, ...CONFIG.longVideos].map(x=>{const v=parse(x);return v?[v.id,v]:null}).filter(Boolean));
+      const items = d.items.map(it=>{ const v=parse(it.link); return v ? {...(saved.get(v.id)||{}), ...v, title:it.title, url:it.link} : null; }).filter(v=>v&&v.kind==="yt");
       const autoLong = items.filter(v=>!v.short), autoShort = items.filter(v=>v.short);
       if (autoLong.length){
         const ids = new Set(autoLong.map(v=>v.id));

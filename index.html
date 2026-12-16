@@ -174,8 +174,13 @@ section{padding:52px 0}
 .ov .o-yt{background:#e62117}.ov .o-tt{background:linear-gradient(120deg,#25f4ee -40%,#111 30%,#111 70%,#fe2c55 140%)}.ov .o-ig{background:linear-gradient(120deg,#fa7e1e,#d62976 50%,#962fbf)}
 .snd{position:absolute;right:16px;top:16px;z-index:4;display:none;align-items:center;gap:6px;min-height:36px;padding:0 12px;border-radius:999px;border:2px solid #000;background:var(--acc);color:var(--dark);font-weight:800;font-size:13px}
 .short.live.muted .snd{display:inline-flex}
-.railnav{display:flex;gap:8px;justify-content:center;margin-top:-40px;position:relative}
-.railnav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:18px}
+.railnav{display:flex;gap:18px;justify-content:center;align-items:center;margin-top:-40px;position:relative}
+.railnav button{width:56px;height:56px;margin-bottom:6px;border-radius:50%;border:2.5px solid #000;background:var(--acc);display:grid;place-items:center;box-shadow:0 5px 0 var(--accd),0 6px 0 #000;transition:transform .08s,box-shadow .08s}
+.railnav button svg{width:26px;height:26px;fill:none;stroke:var(--dark);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.railnav button:active{transform:translateY(5px);box-shadow:0 0 0 var(--accd),0 1px 0 #000}
+.railnav button:disabled{opacity:.35;cursor:default}
+.railnav .count{min-width:64px;text-align:center;font:400 22px "Luckiest Guy",sans-serif;color:#fff;-webkit-text-stroke:1.5px #000;paint-order:stroke fill;text-shadow:0 3px 0 #000;letter-spacing:.04em}
+.railnav .count b{font-weight:400;color:var(--acc)}
 .platforms{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
 .pcard{display:flex;flex-direction:column;justify-content:space-between;gap:30px;min-height:180px;padding:20px;border-radius:18px;text-decoration:none;color:#fff;font-weight:700}
 .pcard h3{font-size:22px}
@@ -467,13 +472,14 @@ function renderShorts(){
     $("#tabs").innerHTML = (kinds.length>1?[["all","Tutti"],...kinds.map(k=>[k,PL[k]])]:[])
       .map(([k,n],i)=>`<button class="tab" type="button" data-f="${k}" aria-pressed="${i===0}">${n}</button>`).join("");
     $("#shortBox").innerHTML = `<div class="rail" id="rail" tabindex="0">${shorts.map(v=>vidCard(v,"short")).join("")}</div>
-      <div class="railnav"><button type="button" id="prev" aria-label="Precedenti">←</button><button type="button" id="next" aria-label="Successivi">→</button></div>`;
+      <div class="railnav"><button type="button" id="prev" aria-label="Video precedente"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><span class="count" id="count" aria-live="polite"></span><button type="button" id="next" aria-label="Video successivo"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>`;
     const rail = $("#rail");
     /* scorrimento gestito a mano: ogni swipe (o freccia, o gesto del trackpad) sposta di UN solo video */
     const cards = () => [...rail.querySelectorAll(".short:not([hidden])")];
     let idx = 0, swiped = false, lock = 0;
     const go = (i, smooth=true) => { const cs=cards(); if(!cs.length) return;
       idx = Math.max(0, Math.min(cs.length-1, i)); const c=cs[idx];
+      $("#count").innerHTML = `<b>${idx+1}</b>/${cs.length}`; $("#prev").disabled = idx===0; $("#next").disabled = idx===cs.length-1;
       rail.scrollTo({left: c.offsetLeft - (rail.clientWidth - c.offsetWidth)/2, behavior: smooth?"smooth":"auto"}); };
     const step = d => go(idx + d);
     rail.goTo = go;

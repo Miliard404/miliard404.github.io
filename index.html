@@ -36,7 +36,6 @@ button{font:inherit;color:inherit;cursor:pointer}
 .hero::before{content:"";position:absolute;inset:-40% -20% auto;height:520px;background:var(--holo);filter:blur(100px);opacity:.16;animation:spin 18s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 .hero .wrap{position:relative;display:grid;gap:28px;grid-template-columns:minmax(0,1fr);align-items:center}
-@media(min-width:820px){.hero .wrap{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}}
 .who{display:flex;gap:18px;align-items:center}
 .ava{flex:none;width:96px;height:96px;border-radius:50%;padding:4px;background:var(--holo)}
 .ava img,.ava span{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;object-fit:cover;background:var(--bg2);font:800 38px "Luckiest Guy",sans-serif;border:3px solid var(--bg)}
@@ -50,18 +49,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .soc b{font-weight:800;color:var(--acc2)}
 .cta{display:inline-flex;align-items:center;gap:10px;min-height:52px;margin-top:22px;padding:0 24px;border-radius:999px;background:var(--acc);color:var(--dark);font-weight:800;text-decoration:none;border:2px solid #000;box-shadow:0 5px 0 var(--accd),0 6px 0 #000}
 .cta svg{width:22px;height:22px;fill:var(--dark)}
-/* holo card */
-.holo{justify-self:center;width:min(300px,78vw);aspect-ratio:63/88;border-radius:18px;padding:10px;background:var(--holo);box-shadow:0 30px 80px #0008;transform:rotate(-4deg);position:relative}
-.holo-in{height:100%;border-radius:11px;background:linear-gradient(160deg,#404041,#232223);display:flex;flex-direction:column;padding:16px;gap:10px;overflow:hidden;position:relative}
-.holo-in::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,#ffffff30 45%,transparent 60%);background-size:250% 100%;animation:shine 4s ease-in-out infinite}
 @keyframes shine{0%{background-position:120% 0}100%{background-position:-120% 0}}
-.holo-top{display:flex;justify-content:space-between;align-items:baseline;font:800 17px "Luckiest Guy",sans-serif}
-.holo-top small{font:800 13px Manrope;color:var(--acc)}
-.holo-art span{background:#000a;padding:2px 10px;border-radius:999px;color:#fff;font-weight:700}
-.holo-art{flex:1;background-size:cover!important;background-position:center!important;border-radius:8px;background:radial-gradient(circle at 50% 40%,#ffd23f 0 12%,#ff5a36 13% 26%,transparent 27%),radial-gradient(circle at 50% 120%,#5aa8ff55,transparent 60%),#2e2542;display:grid;place-items:end center;padding:8px;font-size:13px;color:var(--mute)}
-.holo-stats{display:grid;gap:6px;font-size:14px}
-.holo-stats div{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:6px}
-.holo-stats b{font-family:"Luckiest Guy";font-size:14px}
 </style>
 <header class="hero">
   <div class="wrap">
@@ -76,13 +64,6 @@ button{font:inherit;color:inherit;cursor:pointer}
       <p class="bio">Parlo di carte Pokémon e altre cose nerd: aperture, prezzi, news dal mondo TCG e scambi a mano con la community.</p>
       <div class="socials" id="socials"></div>
       <a class="cta" id="subCta" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg>Iscriviti al canale</a>
-    </div>
-    <div class="holo" aria-hidden="true">
-      <div class="holo-in">
-        <div class="holo-top">MILIARD <small>PS 404</small></div>
-        <div class="holo-art" id="holoArt"><span>Creator · TCG</span></div>
-        <div class="holo-stats" id="holoStats"></div>
-      </div>
     </div>
   </div>
 </header>
@@ -362,7 +343,7 @@ const PL = {yt:"YouTube", tt:"TikTok", ig:"Instagram"};
 
 /* --- hero --- */
 const ava = $("#ava");
-if (CONFIG.avatar){ const im=new Image(); im.alt="Foto profilo di Miliard"; im.onload=()=>{ava.innerHTML="";ava.append(im)}; im.src=CONFIG.avatar; $("#holoArt").style.background=`url("${CONFIG.avatar}")`; }
+if (CONFIG.avatar){ const im=new Image(); im.alt="Foto profilo di Miliard"; im.onload=()=>{ava.innerHTML="";ava.append(im)}; im.src=CONFIG.avatar; }
 $("#socials").innerHTML = [
   ["youtube","YouTube",L.youtube],["tiktok","TikTok",L.tiktok],["instagram","Instagram",L.instagram]
 ].map(([k,n,h])=>`<a class="soc" href="${esc(h)}" target="_blank" rel="noopener">${ICON[k]}${n}${CONFIG.stats[k]?` <b>${esc(CONFIG.stats[k])}</b>`:""}</a>`).join("")
@@ -370,8 +351,7 @@ $("#socials").innerHTML = [
  + `<a class="soc" href="${esc(L.vinted)}" target="_blank" rel="noopener">${ICON.vinted}Vinted</a>`
  + `<a class="soc" href="#collab">${ICON.mail}Collab</a>`;
 $("#subCta").href = L.youtube; $("#ytMore").href = $("#ytMore2").href = L.youtube.replace(/\?.*/,"") + "/videos";
-$("#holoStats").innerHTML = [["YouTube","youtube"],["TikTok","tiktok"],["Instagram","instagram"]]
-  .filter(([,k])=>CONFIG.stats[k]).map(([n,k])=>`<div><span>${n}</span><b>${esc(CONFIG.stats[k])}</b></div>`).join("");
+
 
 /* --- card video --- */
 function vidCard(v, cls){

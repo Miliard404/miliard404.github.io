@@ -7,6 +7,7 @@
 <meta name="description" content="Miliard (@miliard404): video, shorts e community sulle carte Pokémon. YouTube, TikTok, Instagram, gruppi Telegram di scambio a Roma e Milano.">
 <meta property="og:title" content="Miliard · carte Pokémon">
 <meta property="og:description" content="Video, shorts e community sulle carte Pokémon.">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="03325299-80ce-44c3-920b-74fe3bdc8928"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
@@ -585,7 +586,7 @@ $("#tgBox").innerHTML = CONFIG.telegram.map(g=>`<article class="group">
 document.querySelectorAll(".gava:not(.logo) img").forEach(i=>{i.addEventListener("load",()=>{if(i.naturalWidth<10)i.remove();else i.previousElementSibling?.remove()})});
 
 /* --- statistiche: conta i click su CTA, social, video e gruppi --- */
-if (CONFIG.umamiId){
+if (CONFIG.umamiId && !document.querySelector("script[data-website-id]")){
   const sc=document.createElement("script"); sc.defer=true; sc.src="https://cloud.umami.is/script.js";
   sc.dataset.websiteId=CONFIG.umamiId; sc.dataset.autoTrack="true"; document.head.append(sc);
 }

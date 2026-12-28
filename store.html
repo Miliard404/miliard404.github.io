@@ -56,6 +56,7 @@ main{padding-block:16px 48px}
 .lang{display:inline-flex;align-items:center;gap:6px;color:var(--ink)}
 .flag{display:inline-block;width:21px;height:14px;border-radius:2px;flex:none}
 .flag.it{background:linear-gradient(90deg,#009246 33.3%,#fff 33.3% 66.6%,#ce2b37 66.6%)}
+.flag.jp{background:radial-gradient(circle,#bc002d 0 4px,#fff 4.6px)}
 .type{display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px}
 .name{font-weight:800;font-size:16px;line-height:1.25;text-wrap:balance}
 .price{margin-top:auto;padding-top:6px;font-weight:800;font-size:18px;color:var(--acc)}
@@ -106,7 +107,7 @@ footer{padding:22px 0 36px;border-top:1px solid var(--line);color:var(--mute);fo
   <div class="none" id="none" hidden><p id="noneTxt"></p><button type="button" id="reset">Mostra tutto</button></div>
 </main>
 
-<footer><div class="wrap">Miliard · @miliard404. Pokémon è un marchio dei rispettivi proprietari; questo è un canale indipendente.</div></footer>
+<footer><div class="wrap">Miliard · @miliard404. Pokémon, Dragon Ball e gli altri marchi sono dei rispettivi proprietari; questo è un canale indipendente.</div></footer>
 
 <dialog id="dlg" aria-labelledby="dT"></dialog>
 
@@ -119,7 +120,7 @@ const norm=s=>String(s??"").toLowerCase().normalize("NFD").replace(/[\u0300-\u03
 const TIPI={sealed:"Sealed",singole:"Carte singole",gradate:"Carte gradate",lotti:"Lotti"};
 const TG='<svg viewBox="0 0 24 24"><path d="M9.8 15.2l-.4 5.6c.6 0 .8-.2 1.1-.5l2.7-2.6 5.6 4.1c1 .6 1.8.3 2-.9l3.7-17.3c.3-1.5-.6-2.1-1.6-1.8L1.2 10c-1.4.6-1.4 1.4-.2 1.8l5.6 1.7 13-8.2c.6-.4 1.2-.2.7.3z"/></svg>';
 /* bandierine disegnate in CSS: le emoji non si vedono su Windows */
-const LINGUE={it:["ITA","Italiano"]};
+const LINGUE={it:["ITA","Italiano"],jp:["JAP","Giapponese"]};
 const lang=o=>LINGUE[o.lingua]?`<span class="lang" title="Lingua: ${LINGUE[o.lingua][1]}"><i class="flag ${o.lingua}" aria-hidden="true"></i>${LINGUE[o.lingua][0]}</span>`:"";
 const price=o=>o.venduto?"Venduto":o.prezzo==null?"Prezzo in chat":Number(o.prezzo).toLocaleString("it-IT",{minimumFractionDigits:o.prezzo%1?2:0,maximumFractionDigits:2})+" €";
 const link=o=>`https://t.me/${TELEGRAM}?text=${encodeURIComponent(`Ciao Miliard! Mi interessa "${o.titolo}" che ho visto sul tuo sito. È ancora disponibile?`)}`;

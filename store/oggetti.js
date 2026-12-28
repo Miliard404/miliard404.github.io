@@ -1,6 +1,6 @@
 /* OGGETTI IN VENDITA: il primo della lista compare per primo.
    tipo:    "sealed" | "singole" | "gradate" | "lotti"
-   lingua:  "it" mostra la bandierina italiana
+   lingua:  "it" = italiano, "jp" = giapponese (mostra la bandierina)
    prezzo:  numero in euro (es. 120), oppure null = "Prezzo in chat"
    venduto: true mostra l'etichetta "Venduto" e toglie il pulsante
    foto:    file nella cartella store/
@@ -45,6 +45,19 @@ const OGGETTI = [
     descrizione: "Collezione con raccoglitore dell'espansione Scarlatto e Violetto 151.",
     contenuto: ["1 raccoglitore 151 con Mew", "4 buste di espansione Scarlatto e Violetto 151"],
     parole: "binder collection album mew box sigillato pokemon scarlet violet"
+  },
+  {
+    id: "goku-black-sdvp-040",
+    tipo: "singole",
+    titolo: "Goku Black SDVP-040 CP",
+    set: "Dragon Ball Super Divers",
+    lingua: "jp",
+    prezzo: 9,
+    venduto: false,
+    foto: ["store/goku-black-sdvp-040-1.webp"],
+    descrizione: "Carta promo di Goku Black da Dragon Ball Super Divers, numero SDVP-040 CP.",
+    contenuto: [],
+    parole: "dragonball dbz black goku rose promo bandai carta giappone japan"
   },
   {
     id: "lotto-1",

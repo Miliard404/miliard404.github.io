@@ -1,5 +1,5 @@
 /* OGGETTI IN VENDITA: il primo della lista compare per primo.
-   tipo:    "sealed" | "singole" | "gradate"
+   tipo:    "sealed" | "singole" | "gradate" | "lotti"
    lingua:  "it" mostra la bandierina italiana
    prezzo:  numero in euro (es. 120), oppure null = "Prezzo in chat"
    venduto: true mostra l'etichetta "Venduto" e toglie il pulsante

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Store · Miliard</title>
-<meta name="description" content="Oggetti in vendita dalla collezione personale di Miliard: sealed, carte singole, carte gradate e lotti. Consegna a mano a Roma e Milano o spedizione da concordare.">
+<meta name="description" content="Oggetti in vendita dalla collezione personale di Miliard: sealed, carte singole, carte gradate, lotti e accessori. Consegna a mano a Roma e Milano o spedizione da concordare.">
 <meta property="og:title" content="Store · Miliard">
 <meta property="og:description" content="Oggetti in vendita dalla mia collezione personale.">
 <meta property="og:image" content="https://miliard404.github.io/store/upc-charizard-1.webp">
@@ -119,7 +119,7 @@ footer{padding:22px 0 36px;border-top:1px solid var(--line);color:var(--mute);fo
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const norm=s=>String(s??"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
-const TIPI={sealed:"Sealed",singole:"Carte singole",gradate:"Carte gradate",lotti:"Lotti"};
+const TIPI={sealed:"Sealed",singole:"Carte singole",gradate:"Carte gradate",lotti:"Lotti",accessori:"Accessori"};
 const TG='<svg viewBox="0 0 24 24"><path d="M9.8 15.2l-.4 5.6c.6 0 .8-.2 1.1-.5l2.7-2.6 5.6 4.1c1 .6 1.8.3 2-.9l3.7-17.3c.3-1.5-.6-2.1-1.6-1.8L1.2 10c-1.4.6-1.4 1.4-.2 1.8l5.6 1.7 13-8.2c.6-.4 1.2-.2.7.3z"/></svg>';
 /* bandierine disegnate in CSS: le emoji non si vedono su Windows */
 const LINGUE={it:["ITA","Italiano"],jp:["JAP","Giapponese"]};

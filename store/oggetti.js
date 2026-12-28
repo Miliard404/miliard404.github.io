@@ -1,5 +1,5 @@
 /* OGGETTI IN VENDITA: il primo della lista compare per primo.
-   tipo:    "sealed" | "singole" | "gradate" | "lotti"
+   tipo:    "sealed" | "singole" | "gradate" | "lotti" | "accessori"
    lingua:  "it" = italiano, "jp" = giapponese (mostra la bandierina)
    stato:   condizione, es. "Near Mint", "Played" (facoltativo)
    sfondo:  "scuro" per foto scattate su fondo scuro (facoltativo)

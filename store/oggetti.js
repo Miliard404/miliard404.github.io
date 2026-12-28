@@ -62,6 +62,32 @@ const OGGETTI = [
     parole: "etb elite trainer box paldean fates mimikyu box sigillato pokemon scarlet violet"
   },
   {
+    id: "mini-tin-151-meowth-hitmonchan",
+    tipo: "sealed",
+    titolo: "Mini Tin 151 Meowth e Hitmonchan",
+    set: "Scarlatto e Violetto 151",
+    lingua: "it",
+    prezzo: 34,
+    venduto: false,
+    foto: ["store/mini-tin-151-meowth.webp"],
+    descrizione: "Mini Tin dell'espansione Scarlatto e Violetto 151 con Meowth e Hitmonchan.",
+    contenuto: ["2 buste di espansione Scarlatto e Violetto 151", "1 moneta", "1 carta illustrata della tin"],
+    parole: "minitin latta scatola sigillato pokemon scarlet violet "
+  },
+  {
+    id: "mini-tin-151-scyther-weezing",
+    tipo: "sealed",
+    titolo: "Mini Tin 151 Scyther e Weezing",
+    set: "Scarlatto e Violetto 151",
+    lingua: "it",
+    prezzo: 34,
+    venduto: false,
+    foto: ["store/mini-tin-151-scyther.webp"],
+    descrizione: "Mini Tin dell'espansione Scarlatto e Violetto 151 con Scyther e Weezing.",
+    contenuto: ["2 buste di espansione Scarlatto e Violetto 151", "1 moneta", "1 carta illustrata della tin"],
+    parole: "minitin latta scatola sigillato pokemon scarlet violet "
+  },
+  {
     id: "goku-black-sdvp-040",
     tipo: "singole",
     titolo: "Goku Black SDVP-040 CP",

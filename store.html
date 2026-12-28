@@ -130,7 +130,8 @@ const lang=o=>LINGUE[o.lingua]?`<span class="lang" title="Lingua: ${LINGUE[o.lin
 const price=o=>o.venduto?"Venduto":o.prezzo==null?"Prezzo in chat":Number(o.prezzo).toLocaleString("it-IT",{minimumFractionDigits:o.prezzo%1?2:0,maximumFractionDigits:2})+" €";
 const link=o=>`https://t.me/${TELEGRAM}?text=${encodeURIComponent(`Ciao Miliard! Mi interessa "${o.titolo}" che ho visto sul tuo sito. È ancora disponibile?`)}`;
 const cta=(o,t)=>o.venduto?"":`<a class="tg" href="${esc(link(o))}" target="_blank" rel="noopener" data-id="${esc(o.id)}">${TG}${t}</a>`;
-const track=(n,d)=>{try{window.umami&&umami.track(n,d)}catch(_){}};
+/* Umami accetta nomi di massimo 50 caratteri; se lo script non è ancora pronto si aspetta il caricamento */
+const track=(n,d,again)=>{try{if(window.umami)umami.track(n.slice(0,50),d);else if(!again&&document.readyState!=="complete")addEventListener("load",()=>track(n,d,true),{once:true});}catch(_){}};
 
 const sel=new Set();
 $("#chips").innerHTML=`<button type="button" data-t="">Tutti</button>`+Object.entries(TIPI).map(([k,n])=>`<button type="button" data-t="${k}">${n}</button>`).join("");
@@ -168,17 +169,17 @@ function show(id){
     ${o.foto.length>1?`<div class="thumbs">${o.foto.map((f,i)=>`<button type="button" data-i="${i}" aria-label="Foto ${i+1}" aria-current="${!i}"><img src="${esc(f)}" alt=""></button>`).join("")}</div>`:""}
     ${o.tipo==="lotti"||o.stato?`<p class="zoom">Tocca la foto per ingrandirla.</p>`:""}<div class="info"><span class="type">${esc(TIPI[o.tipo])}${o.set?" · "+esc(o.set):""}${lang(o)}</span><h2 id="dT">${esc(o.titolo)}</h2><p class="price">${price(o)}</p>${o.stato?`<p><strong>Stato: ${esc(o.stato)}</strong></p>`:""}
     ${o.descrizione?`<p>${esc(o.descrizione)}</p>`:""}${o.contenuto?.length?`<ul>${o.contenuto.map(c=>`<li>${esc(c)}</li>`).join("")}</ul>`:""}${o.video?`<a class="vid" href="${esc(o.video)}" target="_blank" rel="noopener" data-id="${esc(o.id)}"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></svg>Guarda l'apertura dimostrativa</a>`:""}${cta(o,"Scrivimi su Telegram")}</div>`;
-  dlg.className=o.tipo+" "+(o.sfondo||""); if(!dlg.open)dlg.showModal(); dlg.scrollTop=0;
+  dlg.className=o.tipo+" "+(o.sfondo||""); if(!dlg.open){dlg.showModal();track("Vista: "+o.id,{titolo:o.titolo,prezzo:o.prezzo});} dlg.scrollTop=0;
   const g=dlg.querySelector(".gal");
   g.addEventListener("scroll",()=>{const n=Math.round(g.scrollLeft/g.clientWidth);dlg.querySelectorAll(".thumbs button").forEach((b,i)=>b.setAttribute("aria-current",i===n));},{passive:true});
 }
 $("#grid").addEventListener("click",e=>{const b=e.target.closest(".open");if(!b)return;
-  history.pushState(null,"","#"+b.dataset.id);track("Store: scheda",{oggetto:b.dataset.id});show(b.dataset.id);});
+  history.pushState(null,"","#"+b.dataset.id);show(b.dataset.id);});
 dlg.addEventListener("click",e=>{
   if(e.target===dlg||e.target.closest(".x"))return dlg.close();
   const t=e.target.closest(".thumbs button");if(t){const g=dlg.querySelector(".gal");g.scrollTo({left:t.dataset.i*g.clientWidth});}});
 dlg.addEventListener("close",()=>{if(location.hash)history.replaceState(null,"",location.pathname+location.search);});
-document.addEventListener("click",e=>{const v=e.target.closest(".vid");if(v)track("Store: video apertura",{oggetto:v.dataset.id});const a=e.target.closest(".tg");if(a)track("Store: scrivi su Telegram",{oggetto:a.dataset.id});});
+document.addEventListener("click",e=>{const v=e.target.closest(".vid");if(v)track("Video: "+v.dataset.id);const a=e.target.closest(".tg");if(a)track("Telegram: "+a.dataset.id);});
 const sync=()=>show(decodeURIComponent(location.hash.slice(1)));
 addEventListener("popstate",sync);
 draw(); if(location.hash)sync();

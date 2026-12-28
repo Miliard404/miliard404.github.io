@@ -1,6 +1,8 @@
 /* OGGETTI IN VENDITA: il primo della lista compare per primo.
    tipo:    "sealed" | "singole" | "gradate" | "lotti"
    lingua:  "it" = italiano, "jp" = giapponese (mostra la bandierina)
+   stato:   condizione, es. "Near Mint", "Played" (facoltativo)
+   sfondo:  "scuro" per foto scattate su fondo scuro (facoltativo)
    prezzo:  numero in euro (es. 120), oppure null = "Prezzo in chat"
    venduto: true mostra l'etichetta "Venduto" e toglie il pulsante
    foto:    file nella cartella store/
@@ -71,6 +73,21 @@ const OGGETTI = [
     descrizione: "Carta promo di Goku Black da Dragon Ball Super Divers, numero SDVP-040 CP.",
     contenuto: [],
     parole: "dragonball dbz black goku rose promo bandai carta giappone japan"
+  },
+  {
+    id: "moltres-fossil-12-62",
+    tipo: "singole",
+    titolo: "Moltres Holo Fossil 12/62",
+    set: "Fossil",
+    lingua: "it",
+    stato: "Played",
+    sfondo: "scuro",
+    prezzo: 20,
+    venduto: false,
+    foto: ["store/moltres-fossil-1.webp", "store/moltres-fossil-2.webp", "store/moltres-fossil-3.webp"],
+    descrizione: "Moltres olografico vintage del set Fossil. Presenta pieghe visibili e segni di usura su bordi e angoli: guarda le foto.",
+    contenuto: [],
+    parole: "carta pokemon vintage wizards wotc olografica olo fuoco uccello leggendario"
   },
   {
     id: "lotto-1",

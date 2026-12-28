@@ -50,6 +50,19 @@ const OGGETTI = [
     parole: "binder collection album mew box sigillato pokemon scarlet violet"
   },
   {
+    id: "151-collezione-poster",
+    tipo: "sealed",
+    titolo: "151 Collezione con Poster",
+    set: "Scarlatto e Violetto 151",
+    lingua: "it",
+    prezzo: 44.90,
+    venduto: false,
+    foto: ["store/151-poster-1.webp"],
+    descrizione: "Collezione con poster dell'espansione Scarlatto e Violetto 151.",
+    contenuto: ["3 carte promo: Bulbasaur, Charmander e Squirtle", "1 poster", "3 buste di espansione Scarlatto e Violetto 151"],
+    parole: "poster collection starter kanto box sigillato pokemon scarlet violet"
+  },
+  {
     id: "etb-destino-di-paldea",
     tipo: "sealed",
     titolo: "Set Allenatore Fuoriclasse Destino di Paldea",

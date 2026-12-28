@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Store · Miliard</title>
+<meta name="description" content="Oggetti in vendita dalla collezione personale di Miliard: sealed, carte singole e carte gradate. Consegna a mano a Roma e Milano o spedizione da concordare.">
+<meta property="og:title" content="Store · Miliard">
+<meta property="og:description" content="Oggetti in vendita dalla mia collezione personale.">
+<meta property="og:image" content="https://miliard404.github.io/store/upc-charizard-1.webp">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="03325299-80ce-44c3-920b-74fe3bdc8928"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:"Luckiest Guy";font-display:swap;src:url(store/luckiest-guy.woff2) format("woff2")}
+:root{color-scheme:dark;--bg:#232223;--card:#3a393b;--line:#ffffff1f;--ink:#fff;--mute:#c8d3e3;--acc:#fffa6e;--accd:#cec936;--dark:#232223}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg) repeating-linear-gradient(135deg,#ffffff05 0 28px,transparent 28px 56px);color:var(--ink);font:16px/1.5 Manrope,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+h1,h2,h3,p,ul{margin:0}
+h1{font:400 clamp(36px,10vw,58px)/1.02 "Luckiest Guy",Impact,sans-serif;letter-spacing:.02em}
+h1{margin-top:8px}
+h1 em{font-style:normal;color:var(--acc)}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+header{padding:16px 0 22px}
+.back{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:700;color:var(--mute);text-decoration:none}
+.back svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+header p{margin-top:10px;max-width:36em;color:var(--mute)}
+.bar{position:sticky;top:0;z-index:5;background:#232223f2;border-block:1px solid var(--line);padding:12px 0}
+.find{position:relative}
+.find svg{position:absolute;left:16px;top:14px;width:20px;height:20px;fill:none;stroke:var(--mute);stroke-width:2.5;stroke-linecap:round;pointer-events:none}
+.find input{width:100%;height:48px;padding:0 16px 0 46px;border-radius:14px;border:1px solid #fff3;background:var(--card);-webkit-appearance:none}
+.find input::placeholder{color:var(--mute);opacity:1}
+.chips{display:flex;gap:8px;margin:10px -16px 0;padding:0 16px;overflow-x:auto;scrollbar-width:none}
+.chips button{flex:none;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #fff3;background:none;font-weight:700;color:var(--mute)}
+.chips button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--dark)}
+main{padding-block:16px 48px}
+#num{color:var(--mute);font-size:14px;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(min-width:640px){.grid{gap:20px}}
+.item{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.open{display:flex;flex-direction:column;flex:1;padding:0;border:0;background:none;text-align:left}
+.open:focus-visible{outline-offset:-3px}
+.pic{position:relative;display:block;aspect-ratio:1;background:#fff}
+.pic img{width:100%;height:100%;object-fit:contain;padding:6px;display:block}
+.sold .pic img{opacity:.4}
+.soldtag{position:absolute;left:10px;top:10px;padding:4px 12px;border-radius:999px;background:var(--dark);color:#fff;font-weight:800;font-size:13px}
+.txt{display:flex;flex-direction:column;gap:4px;flex:1;padding:12px 12px 10px}
+.type{font-size:13px;font-weight:700;color:var(--mute)}
+.name{font-weight:800;font-size:16px;line-height:1.25;text-wrap:balance}
+.price{margin-top:auto;padding-top:6px;font-weight:800;font-size:18px;color:var(--acc)}
+.tg{display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;margin:0 12px 12px;border-radius:12px;background:#1b7fb3;color:#fff;font-weight:800;text-decoration:none}
+.tg svg{width:19px;height:19px;fill:#fff;flex:none}
+.none{padding:36px 20px;border-radius:16px;background:var(--card);text-align:center}
+.none button{margin-top:14px;min-height:46px;padding:0 20px;border-radius:12px;border:0;background:var(--acc);color:var(--dark);font-weight:800}
+dialog{width:min(560px,100%);max-width:none;max-height:92dvh;margin:auto auto 0;padding:0;border:1px solid var(--line);border-radius:20px 20px 0 0;background:var(--bg);color:var(--ink);overflow-y:auto}
+@media(min-width:640px){dialog{margin:auto;border-radius:20px}}
+dialog::backdrop{background:#000c}
+body:has(dialog[open]){overflow:hidden}
+.x{position:absolute;right:12px;top:12px;z-index:2;width:44px;height:44px;border-radius:50%;border:0;background:var(--dark);display:grid;place-items:center}
+.x svg{width:20px;height:20px;stroke:#fff;stroke-width:3;stroke-linecap:round}
+.gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;background:#fff;scrollbar-width:none}
+.gal img{flex:0 0 100%;width:100%;aspect-ratio:1;max-height:52dvh;object-fit:contain;scroll-snap-align:start;padding:10px}
+.thumbs{display:flex;gap:8px;padding:12px 18px 0}
+.thumbs button{width:60px;height:60px;padding:3px;border-radius:10px;border:3px solid transparent;background:#fff}
+.thumbs button[aria-current=true]{border-color:var(--acc)}
+.thumbs img{width:100%;height:100%;object-fit:contain;display:block}
+.info{display:grid;gap:10px;padding:16px 18px 20px}
+.info h2{font-size:23px;line-height:1.2;font-weight:800}
+.info .price{margin:0;padding:0;font-size:22px}
+.info ul{padding-left:20px;color:var(--mute)}
+.info .tg{position:sticky;bottom:14px;margin:6px 0 0;min-height:52px;box-shadow:0 0 0 14px var(--bg)}
+footer{padding:22px 0 36px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+@media(prefers-reduced-motion:no-preference){.gal{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="back" href="./"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>Torna alla home</a>
+  <h1>Dalla mia <em>collezione</em></h1>
+  <p>Oggetti in vendita dalla mia collezione personale. Consegna a mano a Roma e Milano, oppure spedizione da concordare su Telegram.</p>
+</div></header>
+
+<div class="bar"><div class="wrap">
+  <div class="find"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>
+    <input id="q" type="search" placeholder="Cerca carta, set, box…" aria-label="Cerca nello store" autocomplete="off" enterkeyhint="search"></div>
+  <div class="chips" id="chips" role="group" aria-label="Filtra per tipologia"></div>
+</div></div>
+
+<main class="wrap">
+  <p id="num" aria-live="polite"></p>
+  <div class="grid" id="grid"></div>
+  <div class="none" id="none" hidden><p id="noneTxt"></p><button type="button" id="reset">Mostra tutto</button></div>
+</main>
+
+<footer><div class="wrap">Miliard · @miliard404. Pokémon è un marchio dei rispettivi proprietari; questo è un canale indipendente.</div></footer>
+
+<dialog id="dlg" aria-labelledby="dT"></dialog>
+
+<script src="store/oggetti.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const norm=s=>String(s??"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+const TIPI={sealed:"Sealed",singole:"Carte singole",gradate:"Carte gradate"};
+const TG='<svg viewBox="0 0 24 24"><path d="M9.8 15.2l-.4 5.6c.6 0 .8-.2 1.1-.5l2.7-2.6 5.6 4.1c1 .6 1.8.3 2-.9l3.7-17.3c.3-1.5-.6-2.1-1.6-1.8L1.2 10c-1.4.6-1.4 1.4-.2 1.8l5.6 1.7 13-8.2c.6-.4 1.2-.2.7.3z"/></svg>';
+const price=o=>o.venduto?"Venduto":o.prezzo==null?"Prezzo in chat":Number(o.prezzo).toLocaleString("it-IT",{minimumFractionDigits:o.prezzo%1?2:0,maximumFractionDigits:2})+" €";
+const link=o=>`https://t.me/${TELEGRAM}?text=${encodeURIComponent(`Ciao Miliard! Mi interessa "${o.titolo}" che ho visto sul tuo sito. È ancora disponibile?`)}`;
+const cta=(o,t)=>o.venduto?"":`<a class="tg" href="${esc(link(o))}" target="_blank" rel="noopener" data-id="${esc(o.id)}">${TG}${t}</a>`;
+const track=(n,d)=>{try{window.umami&&umami.track(n,d)}catch(_){}};
+
+const sel=new Set();
+$("#chips").innerHTML=`<button type="button" data-t="">Tutti</button>`+Object.entries(TIPI).map(([k,n])=>`<button type="button" data-t="${k}">${n}</button>`).join("");
+
+function draw(){
+  const words=norm($("#q").value).split(/\s+/).filter(Boolean);
+  const list=OGGETTI.filter(o=>{
+    if(sel.size&&!sel.has(o.tipo)) return false;
+    const hay=norm([o.titolo,o.set,o.descrizione,o.parole,TIPI[o.tipo],...(o.contenuto||[])].join(" "));
+    return words.every(w=>hay.includes(w));
+  });
+  document.querySelectorAll("#chips button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.t?sel.has(b.dataset.t):!sel.size));
+  $("#num").textContent=list.length?`${list.length} ${list.length===1?"oggetto":"oggetti"}`:"";
+  $("#grid").innerHTML=list.map(o=>`<article class="item${o.venduto?" sold":""}">
+    <button class="open" type="button" data-id="${esc(o.id)}">
+      <span class="pic"><img src="${esc(o.foto[0])}" alt="" loading="lazy">${o.venduto?'<span class="soldtag">Venduto</span>':""}</span>
+      <span class="txt"><span class="type">${esc(TIPI[o.tipo])}</span><span class="name">${esc(o.titolo)}</span><span class="price">${price(o)}</span></span>
+    </button>${cta(o,"Scrivimi")}</article>`).join("");
+  $("#none").hidden=!!list.length;
+  $("#noneTxt").textContent=words.length?"Nessun oggetto corrisponde alla ricerca.":"Per ora non c'è niente in questa categoria.";
+}
+$("#q").addEventListener("input",draw);
+$("#q").addEventListener("change",e=>{if(e.target.value.trim())track("Store: ricerca",{testo:e.target.value.trim().slice(0,60)})});
+$("#chips").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const t=b.dataset.t;
+  if(!t)sel.clear();else sel.has(t)?sel.delete(t):sel.add(t);
+  track("Store: filtro "+b.textContent);draw();});
+$("#reset").onclick=()=>{sel.clear();$("#q").value="";draw();};
+
+/* scheda dell'oggetto: ogni oggetto ha un suo link, es. store.html#upc-charizard */
+const dlg=$("#dlg");
+function show(id){
+  const o=OGGETTI.find(x=>x.id===id); if(!o){if(dlg.open)dlg.close();return;}
+  dlg.innerHTML=`<button class="x" type="button" aria-label="Chiudi"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+    <div class="gal" tabindex="0" aria-label="Foto">${o.foto.map((f,i)=>`<img src="${esc(f)}" alt="${esc(o.titolo)}, foto ${i+1}">`).join("")}</div>
+    ${o.foto.length>1?`<div class="thumbs">${o.foto.map((f,i)=>`<button type="button" data-i="${i}" aria-label="Foto ${i+1}" aria-current="${!i}"><img src="${esc(f)}" alt=""></button>`).join("")}</div>`:""}
+    <div class="info"><span class="type">${esc(TIPI[o.tipo])}${o.set?" · "+esc(o.set):""}</span><h2 id="dT">${esc(o.titolo)}</h2><p class="price">${price(o)}</p>
+    ${o.descrizione?`<p>${esc(o.descrizione)}</p>`:""}${o.contenuto?.length?`<ul>${o.contenuto.map(c=>`<li>${esc(c)}</li>`).join("")}</ul>`:""}${cta(o,"Scrivimi su Telegram")}</div>`;
+  if(!dlg.open)dlg.showModal(); dlg.scrollTop=0;
+  const g=dlg.querySelector(".gal");
+  g.addEventListener("scroll",()=>{const n=Math.round(g.scrollLeft/g.clientWidth);dlg.querySelectorAll(".thumbs button").forEach((b,i)=>b.setAttribute("aria-current",i===n));},{passive:true});
+}
+$("#grid").addEventListener("click",e=>{const b=e.target.closest(".open");if(!b)return;
+  history.pushState(null,"","#"+b.dataset.id);track("Store: scheda",{oggetto:b.dataset.id});show(b.dataset.id);});
+dlg.addEventListener("click",e=>{
+  if(e.target===dlg||e.target.closest(".x"))return dlg.close();
+  const t=e.target.closest(".thumbs button");if(t){const g=dlg.querySelector(".gal");g.scrollTo({left:t.dataset.i*g.clientWidth});}});
+dlg.addEventListener("close",()=>{if(location.hash)history.replaceState(null,"",location.pathname+location.search);});
+document.addEventListener("click",e=>{const a=e.target.closest(".tg");if(a)track("Store: scrivi su Telegram",{oggetto:a.dataset.id});});
+const sync=()=>show(decodeURIComponent(location.hash.slice(1)));
+addEventListener("popstate",sync);
+draw(); if(location.hash)sync();
+}
+</script>
+</body>
+</html>

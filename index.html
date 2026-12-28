@@ -94,9 +94,23 @@ button{font:inherit;color:inherit;cursor:pointer}
 </style>
 <nav class="nav" aria-label="Sezioni">
   <div class="wrap">
-    <a href="#video">Video YouTube</a><a href="#shorts">Shorts &amp; Reels</a><a href="#community">Community Telegram</a><a href="#shop">Vinted</a><a href="#collab">Collab</a>
+    <a href="store.html">Store</a><a href="#video">Video YouTube</a><a href="#shorts">Shorts &amp; Reels</a><a href="#community">Community Telegram</a><a href="#shop">Vinted</a><a href="#collab">Collab</a>
   </div>
 </nav>
+
+<!-- ============ BANNER STORE ============ -->
+<style>
+.storeb{padding:28px 0 0}
+.storeb a{display:grid;grid-template-columns:minmax(0,1fr) 38%;align-items:center;gap:14px;padding:20px 14px 20px 20px;border-radius:20px;background:var(--acc);color:var(--dark);text-decoration:none;border:2.5px solid #000;box-shadow:0 5px 0 var(--accd),0 6px 0 #000;transition:transform .08s,box-shadow .08s}
+.storeb a:active{transform:translateY(5px);box-shadow:0 1px 0 #000}
+.storeb strong{display:block;font:400 clamp(25px,7vw,42px)/1.04 "Luckiest Guy",Impact,sans-serif;letter-spacing:.02em}
+.storeb p{margin:8px 0 14px;font-weight:600;line-height:1.35}
+.storeb span{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:var(--dark);color:#fff;font-weight:800}
+.storeb img{width:100%;aspect-ratio:1;max-height:230px;object-fit:contain;background:#fff;border-radius:14px}
+</style>
+<div class="storeb"><div class="wrap">
+  <a href="store.html" id="storeBanner"><div><strong>In vendita dalla mia collezione</strong><p>Sealed, carte singole e gradate.</p><span>Vai allo store</span></div><img src="store/upc-charizard-1.webp" alt="" loading="lazy"></a>
+</div></div>
 
 <!-- ============ VIDEO LUNGHI ============ -->
 <style>
@@ -599,6 +613,7 @@ document.addEventListener("click",e=>{
   const txt=t.textContent.trim().replace(/\s+/g," ");
   if (t.matches(".sub")) return track("Iscriviti: "+t.firstChild.nextSibling.textContent.trim());
   if (t.matches(".soc")) return track("Chip: "+txt);
+  if (t.matches("#storeBanner")) return track("Banner: store");
   if (t.matches("#ytMore")) return track("Tutti i video YouTube");
   if (t.matches("#ytMore2")) return track("Tutti i video YouTube (sotto i video)");
   if (t.matches(".pcard")) return track("Piattaforma: "+txt.replace(" →",""));

@@ -3,7 +3,7 @@
    lingua:  "it" = italiano, "jp" = giapponese, "cn" = cinese (mostra la bandierina)
    stato:   condizione, es. "Near Mint", "Played" (facoltativo)
    sfondo:  "scuro" per foto scattate su fondo scuro (facoltativo)
-   prezzo:  numero in euro (es. 120), oppure null = "Prezzo in chat"
+   prezzo:  numero in euro (es. 120 oppure 33.90, con il punto), oppure null = "Prezzo in chat"
    venduto: true mostra l'etichetta "Venduto" e toglie il pulsante
    foto:    file nella cartella store/
    parole:  termini in più per la ricerca (non si vedono) */
@@ -67,7 +67,7 @@ const OGGETTI = [
     titolo: "Mini Tin 151 Meowth e Hitmonchan",
     set: "Scarlatto e Violetto 151",
     lingua: "it",
-    prezzo: 34,
+    prezzo: 33.90,
     venduto: false,
     foto: ["store/mini-tin-151-meowth.webp"],
     descrizione: "Mini Tin dell'espansione Scarlatto e Violetto 151 con Meowth e Hitmonchan.",
@@ -80,12 +80,25 @@ const OGGETTI = [
     titolo: "Mini Tin 151 Scyther e Weezing",
     set: "Scarlatto e Violetto 151",
     lingua: "it",
-    prezzo: 34,
+    prezzo: 33.90,
     venduto: false,
     foto: ["store/mini-tin-151-scyther.webp"],
     descrizione: "Mini Tin dell'espansione Scarlatto e Violetto 151 con Scyther e Weezing.",
     contenuto: ["2 buste di espansione Scarlatto e Violetto 151", "1 moneta", "1 carta illustrata della tin"],
     parole: "minitin latta scatola sigillato pokemon scarlet violet "
+  },
+  {
+    id: "tech-sticker-sylveon",
+    tipo: "sealed",
+    titolo: "Evoluzioni Prismatiche Tech Sticker Sylveon",
+    set: "Scarlatto e Violetto",
+    lingua: "it",
+    prezzo: 25.90,
+    venduto: false,
+    foto: ["store/tech-sticker-sylveon-1.webp"],
+    descrizione: "Tech Sticker Collection di Evoluzioni Prismatiche con Sylveon.",
+    contenuto: ["3 buste di espansione Evoluzioni Prismatiche", "1 carta promo Sylveon", "1 foglio di adesivi"],
+    parole: "prismatic evolutions tech sticker collection blister eevee eeveelution vaporeon jolteon adesivi sigillato pokemon"
   },
   {
     id: "gem-pack-vol-7",

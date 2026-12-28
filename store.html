@@ -86,6 +86,8 @@ body:has(dialog[open]){overflow:hidden}
 .info h2{font-size:23px;line-height:1.2;font-weight:800}
 .info .price{margin:0;padding:0;font-size:22px}
 .info ul{padding-left:20px;color:var(--mute)}
+.vid{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border-radius:12px;border:2px solid var(--acc);color:var(--acc);font-weight:800;text-decoration:none}
+.vid svg{width:20px;height:20px;fill:var(--acc)}
 .info .tg{position:sticky;bottom:14px;margin:6px 0 0;min-height:52px;box-shadow:0 0 0 14px var(--bg)}
 footer{padding:22px 0 36px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
 @media(prefers-reduced-motion:no-preference){.gal{scroll-behavior:smooth}}
@@ -165,7 +167,7 @@ function show(id){
     <div class="gal" tabindex="0" aria-label="Foto">${o.foto.map((f,i)=>`<a href="${esc(f)}" target="_blank" rel="noopener"><img src="${esc(f)}" alt="${esc(o.titolo)}, foto ${i+1}: apri a grandezza intera"></a>`).join("")}</div>
     ${o.foto.length>1?`<div class="thumbs">${o.foto.map((f,i)=>`<button type="button" data-i="${i}" aria-label="Foto ${i+1}" aria-current="${!i}"><img src="${esc(f)}" alt=""></button>`).join("")}</div>`:""}
     ${o.tipo==="lotti"||o.stato?`<p class="zoom">Tocca la foto per ingrandirla.</p>`:""}<div class="info"><span class="type">${esc(TIPI[o.tipo])}${o.set?" · "+esc(o.set):""}${lang(o)}</span><h2 id="dT">${esc(o.titolo)}</h2><p class="price">${price(o)}</p>${o.stato?`<p><strong>Stato: ${esc(o.stato)}</strong></p>`:""}
-    ${o.descrizione?`<p>${esc(o.descrizione)}</p>`:""}${o.contenuto?.length?`<ul>${o.contenuto.map(c=>`<li>${esc(c)}</li>`).join("")}</ul>`:""}${cta(o,"Scrivimi su Telegram")}</div>`;
+    ${o.descrizione?`<p>${esc(o.descrizione)}</p>`:""}${o.contenuto?.length?`<ul>${o.contenuto.map(c=>`<li>${esc(c)}</li>`).join("")}</ul>`:""}${o.video?`<a class="vid" href="${esc(o.video)}" target="_blank" rel="noopener" data-id="${esc(o.id)}"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></svg>Guarda l'apertura dimostrativa</a>`:""}${cta(o,"Scrivimi su Telegram")}</div>`;
   dlg.className=o.tipo+" "+(o.sfondo||""); if(!dlg.open)dlg.showModal(); dlg.scrollTop=0;
   const g=dlg.querySelector(".gal");
   g.addEventListener("scroll",()=>{const n=Math.round(g.scrollLeft/g.clientWidth);dlg.querySelectorAll(".thumbs button").forEach((b,i)=>b.setAttribute("aria-current",i===n));},{passive:true});
@@ -176,7 +178,7 @@ dlg.addEventListener("click",e=>{
   if(e.target===dlg||e.target.closest(".x"))return dlg.close();
   const t=e.target.closest(".thumbs button");if(t){const g=dlg.querySelector(".gal");g.scrollTo({left:t.dataset.i*g.clientWidth});}});
 dlg.addEventListener("close",()=>{if(location.hash)history.replaceState(null,"",location.pathname+location.search);});
-document.addEventListener("click",e=>{const a=e.target.closest(".tg");if(a)track("Store: scrivi su Telegram",{oggetto:a.dataset.id});});
+document.addEventListener("click",e=>{const v=e.target.closest(".vid");if(v)track("Store: video apertura",{oggetto:v.dataset.id});const a=e.target.closest(".tg");if(a)track("Store: scrivi su Telegram",{oggetto:a.dataset.id});});
 const sync=()=>show(decodeURIComponent(location.hash.slice(1)));
 addEventListener("popstate",sync);
 draw(); if(location.hash)sync();

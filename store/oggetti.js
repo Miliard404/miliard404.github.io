@@ -6,6 +6,7 @@
    prezzo:  numero in euro (es. 120 oppure 33.90, con il punto), oppure null = "Prezzo in chat"
    venduto: true mostra l'etichetta "Venduto" e toglie il pulsante
    foto:    file nella cartella store/
+   video:   link a un video di apertura (facoltativo)
    parole:  termini in più per la ricerca (non si vedono) */
 const TELEGRAM = "miliard404";
 const OGGETTI = [
@@ -125,6 +126,21 @@ const OGGETTI = [
     descrizione: "Box Pokémon Gem Pack Vol. 7 in cinese semplificato, con Psyduck.",
     contenuto: ["18 buste da 4 carte, tutte olografiche"],
     parole: "chinese cina gem 7 booster box display misty sigillato pokemon"
+  },
+  {
+    id: "spilla-eevee-con-busta",
+    tipo: "sealed",
+    titolo: "Spilla Eevee ed evoluzioni con busta",
+    set: "Scarlatto e Violetto",
+    lingua: "cn",
+    sfondo: "scuro",
+    prezzo: 8.90,
+    venduto: false,
+    foto: ["store/spilla-eevee-1.webp"],
+    video: "https://www.instagram.com/share/GNGsoxpzn",
+    descrizione: "Confezione cinese con una spilla e una busta di carte. La spilla è casuale: può essere diversa da quelle sulla scatola.",
+    contenuto: ["1 spilla casuale tra 72 normali e 9 segrete", "1 busta di carte Pokémon in cinese"],
+    parole: "spille pin badge eeveelution sylveon umbreon vaporeon leafeon pacchetto bustina chinese cina sigillato pokemon evoluzioni prismatiche"
   },
   {
     id: "goku-black-sdvp-040",

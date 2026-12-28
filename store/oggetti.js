@@ -6,6 +6,8 @@
    stato:   condizione, es. "Near Mint", "Played" (facoltativo)
    sfondo:  "scuro" per foto scattate su fondo scuro (facoltativo)
    prezzo:  numero in euro (es. 120 oppure 33.90, con il punto), oppure null = "Prezzo in chat"
+   prezzoPieno: prezzo barrato, per gli sconti (facoltativo)
+   notaPrezzo:  riga sotto il prezzo, es. "Prezzo community" (facoltativo)
    venduto: true mostra l'etichetta "Venduto" e toglie il pulsante
    foto:    file nella cartella store/
    video:   link a un video di apertura (facoltativo)
@@ -210,5 +212,47 @@ const OGGETTI = [
     descrizione: "Lotto di 25 carte, si vende intero. Ricevi le carte in foto.",
     contenuto: ["12 full art e illustrazioni: Watchog, Mega Zygarde ex, Cramorant, Milas del Team Rocket, Exeggutor di Alola ex, Spewpa, Cobalion ex, Carbink, Froakie, Hydrapple, Gourgeist ex, Mismagius ex", "13 Pokémon ex: Cobalion, Mismagius, Mega Manectric, Terapagos, Mega Skarmory, Salazzle, Mega Lopunny, Nidoking del Team Rocket, Arboliva, Slaking, Mega Dragalge, Mandibuzz, Rotom"],
     parole: "lotto carte pokemon full art illustrazione rara"
+  },
+  {
+    id: "jade-deck-bumper",
+    tipo: "accessori",
+    titolo: "Jade Deck Bumper",
+    set: "Jade Deck",
+    prezzo: 12,
+    prezzoPieno: 15,
+    notaPrezzo: "Prezzo community",
+    venduto: false,
+    foto: ["store/jade-bumper-1.webp"],
+    descrizione: "Protezione leggera per slab gradate. Provata personalmente.",
+    contenuto: ["Protegge retro e lati della slab", "Leggero, 20 colori a tinta unita", "Compatibile con slab PSA"],
+    parole: "protezione slab gradate psa accessorio cornice"
+  },
+  {
+    id: "jade-deck-sliding-case",
+    tipo: "accessori",
+    titolo: "Jade Deck Sliding Case",
+    set: "Jade Deck",
+    prezzo: 20,
+    prezzoPieno: 25,
+    notaPrezzo: "Prezzo community",
+    venduto: false,
+    foto: ["store/jade-sliding-case-1.webp"],
+    descrizione: "Case in alluminio al 100% con vetro scorrevole. Provato personalmente.",
+    contenuto: ["Vetro scorrevole: lo inserisci e la slab resta protetta", "Fronte e retro a vista", "8 colori", "Compatibile con slab PSA e BGS"],
+    parole: "protezione slab gradate psa accessorio bgs alluminio custodia"
+  },
+  {
+    id: "jade-deck-snap-case",
+    tipo: "accessori",
+    titolo: "Jade Deck Snap Case",
+    set: "Jade Deck",
+    prezzo: 25,
+    prezzoPieno: null,
+    notaPrezzo: "Presto a 30 €",
+    venduto: false,
+    foto: ["store/jade-snap-case-1.webp"],
+    descrizione: "Il prodotto di punta: case in alluminio al 100% per le carte più importanti. Provato personalmente.",
+    contenuto: ["Apertura a libro che non si apre se cade", "I case si attaccano tra loro con le calamite", "7 colori", "Compatibile con slab PSA e BGS"],
+    parole: "protezione slab gradate psa accessorio bgs alluminio custodia magnetico calamita"
   }
 ];

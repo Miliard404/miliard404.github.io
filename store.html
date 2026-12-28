@@ -63,6 +63,11 @@ main{padding-block:16px 48px}
 .name{font-weight:800;font-size:16px;line-height:1.25;text-wrap:balance}
 .state{font-size:14px;color:var(--mute)}
 .price{margin-top:auto;padding-top:6px;font-weight:800;font-size:18px;color:var(--acc)}
+.price s{color:var(--mute);font-weight:600;font-size:.82em;text-decoration-color:#ff6b6b;text-decoration-thickness:2px;margin-right:4px}
+.pnote{font-size:13px;font-weight:700;color:var(--mute)}
+.pnote.sconto{color:#7dff5c}
+.info .pnote{font-size:15px;margin-top:-6px}
+.accessori .pic img,.accessori .gal img{padding:0;object-fit:cover}
 .tg{display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;margin:0 12px 12px;border-radius:12px;background:#1b7fb3;color:#fff;font-weight:800;text-decoration:none}
 .tg svg{width:19px;height:19px;fill:#fff;flex:none}
 .none{padding:36px 20px;border-radius:16px;background:var(--card);text-align:center}
@@ -97,7 +102,7 @@ footer{padding:22px 0 36px;border-top:1px solid var(--line);color:var(--mute);fo
 <header><div class="wrap">
   <a class="back" href="./"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>Torna alla home</a>
   <h1>Dalla mia <em>collezione</em></h1>
-  <p>Oggetti in vendita dalla mia collezione personale. Consegna a mano a Roma e Milano, oppure spedizione da concordare su Telegram.</p>
+  <p>Oggetti in vendita dalla mia collezione personale e accessori Jade Deck. Consegna a mano a Roma e Milano, oppure spedizione da concordare su Telegram.</p>
 </div></header>
 
 <div class="bar"><div class="wrap">
@@ -128,6 +133,8 @@ const TG='<svg viewBox="0 0 24 24"><path d="M9.8 15.2l-.4 5.6c.6 0 .8-.2 1.1-.5l
 const LINGUE={it:["ITA","Italiano"],jp:["JAP","Giapponese"],cn:["CHN","Cinese"]};
 const lang=o=>LINGUE[o.lingua]?`<span class="lang" title="Lingua: ${LINGUE[o.lingua][1]}"><i class="flag ${o.lingua}" aria-hidden="true"></i>${LINGUE[o.lingua][0]}</span>`:"";
 const price=o=>o.venduto?"Venduto":o.prezzo==null?"Prezzo in chat":Number(o.prezzo).toLocaleString("it-IT",{minimumFractionDigits:o.prezzo%1?2:0,maximumFractionDigits:2})+" €";
+const euro=n=>Number(n).toLocaleString("it-IT",{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2})+" €";
+const priceHtml=o=>`<span class="price">${!o.venduto&&o.prezzoPieno?`<s aria-label="Prezzo pieno ${euro(o.prezzoPieno)}">${euro(o.prezzoPieno)}</s> `:""}${price(o)}</span>${!o.venduto&&o.notaPrezzo?`<span class="pnote${o.prezzoPieno?" sconto":""}">${esc(o.notaPrezzo)}</span>`:""}`;
 const link=o=>`https://t.me/${TELEGRAM}?text=${encodeURIComponent(`Ciao Miliard! Mi interessa "${o.titolo}" che ho visto sul tuo sito. È ancora disponibile?`)}`;
 const cta=(o,t)=>o.venduto?"":`<a class="tg" href="${esc(link(o))}" target="_blank" rel="noopener" data-id="${esc(o.id)}">${TG}${t}</a>`;
 /* Umami accetta nomi di massimo 50 caratteri; se lo script non è ancora pronto si aspetta il caricamento */
@@ -148,7 +155,7 @@ function draw(){
   $("#grid").innerHTML=list.map(o=>`<article class="item ${esc(o.tipo)} ${esc(o.sfondo||"")}${o.venduto?" sold":""}">
     <button class="open" type="button" data-id="${esc(o.id)}">
       <span class="pic"><img src="${esc(o.foto[0])}" alt="" loading="lazy">${o.venduto?'<span class="soldtag">Venduto</span>':""}</span>
-      <span class="txt"><span class="type">${esc(TIPI[o.tipo])}${lang(o)}</span><span class="name">${esc(o.titolo)}</span>${o.stato?`<span class="state">Stato: ${esc(o.stato)}</span>`:""}<span class="price">${price(o)}</span></span>
+      <span class="txt"><span class="type">${esc(TIPI[o.tipo])}${lang(o)}</span><span class="name">${esc(o.titolo)}</span>${o.stato?`<span class="state">Stato: ${esc(o.stato)}</span>`:""}${priceHtml(o)}</span>
     </button>${cta(o,"Scrivimi")}</article>`).join("");
   $("#none").hidden=!!list.length;
   $("#noneTxt").textContent=words.length?"Nessun oggetto corrisponde alla ricerca.":"Per ora non c'è niente in questa categoria.";
@@ -167,7 +174,7 @@ function show(id){
   dlg.innerHTML=`<button class="x" type="button" aria-label="Chiudi"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
     <div class="gal" tabindex="0" aria-label="Foto">${o.foto.map((f,i)=>`<a href="${esc(f)}" target="_blank" rel="noopener"><img src="${esc(f)}" alt="${esc(o.titolo)}, foto ${i+1}: apri a grandezza intera"></a>`).join("")}</div>
     ${o.foto.length>1?`<div class="thumbs">${o.foto.map((f,i)=>`<button type="button" data-i="${i}" aria-label="Foto ${i+1}" aria-current="${!i}"><img src="${esc(f)}" alt=""></button>`).join("")}</div>`:""}
-    ${o.tipo==="lotti"||o.stato?`<p class="zoom">Tocca la foto per ingrandirla.</p>`:""}<div class="info"><span class="type">${esc(TIPI[o.tipo])}${o.set?" · "+esc(o.set):""}${lang(o)}</span><h2 id="dT">${esc(o.titolo)}</h2><p class="price">${price(o)}</p>${o.stato?`<p><strong>Stato: ${esc(o.stato)}</strong></p>`:""}
+    ${o.tipo==="lotti"||o.stato?`<p class="zoom">Tocca la foto per ingrandirla.</p>`:""}<div class="info"><span class="type">${esc(TIPI[o.tipo])}${o.set?" · "+esc(o.set):""}${lang(o)}</span><h2 id="dT">${esc(o.titolo)}</h2>${priceHtml(o)}${o.stato?`<p><strong>Stato: ${esc(o.stato)}</strong></p>`:""}
     ${o.descrizione?`<p>${esc(o.descrizione)}</p>`:""}${o.contenuto?.length?`<ul>${o.contenuto.map(c=>`<li>${esc(c)}</li>`).join("")}</ul>`:""}${o.video?`<a class="vid" href="${esc(o.video)}" target="_blank" rel="noopener" data-id="${esc(o.id)}"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></svg>Guarda l'apertura dimostrativa</a>`:""}${cta(o,"Scrivimi su Telegram")}</div>`;
   dlg.className=o.tipo+" "+(o.sfondo||""); if(!dlg.open){dlg.showModal();track("Vista: "+o.id,{titolo:o.titolo,prezzo:o.prezzo});} dlg.scrollTop=0;
   const g=dlg.querySelector(".gal");

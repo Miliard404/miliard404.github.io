@@ -101,6 +101,19 @@ const OGGETTI = [
     parole: "prismatic evolutions tech sticker collection blister eevee eeveelution vaporeon jolteon adesivi sigillato pokemon"
   },
   {
+    id: "ascesa-eroica-confezione-buste",
+    tipo: "sealed",
+    titolo: "Ascesa Eroica Confezione di Buste",
+    set: "Megaevoluzione",
+    lingua: "it",
+    prezzo: 44.90,
+    venduto: false,
+    foto: ["store/ascesa-eroica-bundle-1.webp"],
+    descrizione: "Confezione di buste dell'espansione Megaevoluzione Ascesa Eroica.",
+    contenuto: ["6 buste di espansione Ascesa Eroica"],
+    parole: "ascended heroes booster bundle box dragonite charizard lucario sigillato pokemon mega"
+  },
+  {
     id: "gem-pack-vol-7",
     tipo: "sealed",
     titolo: "Box Gem Pack Vol. 7 Psyduck",

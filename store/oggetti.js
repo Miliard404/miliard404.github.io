@@ -47,6 +47,19 @@ const OGGETTI = [
     parole: "binder collection album mew box sigillato pokemon scarlet violet"
   },
   {
+    id: "etb-destino-di-paldea",
+    tipo: "sealed",
+    titolo: "Set Allenatore Fuoriclasse Destino di Paldea",
+    set: "Scarlatto e Violetto",
+    lingua: "it",
+    prezzo: 160,
+    venduto: false,
+    foto: ["store/etb-destino-paldea-1.webp"],
+    descrizione: "ETB di Destino di Paldea con Mimikyu.",
+    contenuto: ["9 buste di espansione Destino di Paldea", "1 carta promo", "65 bustine protettive", "Accessori di gioco"],
+    parole: "etb elite trainer box paldean fates mimikyu box sigillato pokemon scarlet violet"
+  },
+  {
     id: "goku-black-sdvp-040",
     tipo: "singole",
     titolo: "Goku Black SDVP-040 CP",

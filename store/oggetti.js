@@ -34,6 +34,19 @@ const OGGETTI = [
     parole: "hisuian zoroark vstar premium collection box sigillato pokemon origine perduta"
   },
   {
+    id: "151-collezione-raccoglitore",
+    tipo: "sealed",
+    titolo: "151 Collezione con Raccoglitore",
+    set: "Scarlatto e Violetto 151",
+    lingua: "it",
+    prezzo: 110,
+    venduto: false,
+    foto: ["store/151-raccoglitore-1.webp"],
+    descrizione: "Collezione con raccoglitore dell'espansione Scarlatto e Violetto 151.",
+    contenuto: ["1 raccoglitore 151 con Mew", "4 buste di espansione Scarlatto e Violetto 151"],
+    parole: "binder collection album mew box sigillato pokemon scarlet violet"
+  },
+  {
     id: "lotto-1",
     tipo: "lotti",
     titolo: "Lotto 1: 27 carte con Mega Scrafty ex e Roserade di Camilla",

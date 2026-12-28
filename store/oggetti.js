@@ -1,6 +1,6 @@
 /* OGGETTI IN VENDITA: il primo della lista compare per primo.
    tipo:    "sealed" | "singole" | "gradate" | "lotti" | "accessori"
-   lingua:  "it" = italiano, "jp" = giapponese (mostra la bandierina)
+   lingua:  "it" = italiano, "jp" = giapponese, "cn" = cinese (mostra la bandierina)
    stato:   condizione, es. "Near Mint", "Played" (facoltativo)
    sfondo:  "scuro" per foto scattate su fondo scuro (facoltativo)
    prezzo:  numero in euro (es. 120), oppure null = "Prezzo in chat"
@@ -86,6 +86,19 @@ const OGGETTI = [
     descrizione: "Mini Tin dell'espansione Scarlatto e Violetto 151 con Scyther e Weezing.",
     contenuto: ["2 buste di espansione Scarlatto e Violetto 151", "1 moneta", "1 carta illustrata della tin"],
     parole: "minitin latta scatola sigillato pokemon scarlet violet "
+  },
+  {
+    id: "gem-pack-vol-7",
+    tipo: "sealed",
+    titolo: "Box Gem Pack Vol. 7 Psyduck",
+    set: "CBB7C",
+    lingua: "cn",
+    prezzo: 30,
+    venduto: false,
+    foto: ["store/gem-pack-vol-7-1.webp"],
+    descrizione: "Box Pokémon Gem Pack Vol. 7 in cinese semplificato, con Psyduck.",
+    contenuto: ["18 buste da 4 carte, tutte olografiche"],
+    parole: "chinese cina gem 7 booster box display misty sigillato pokemon"
   },
   {
     id: "goku-black-sdvp-040",

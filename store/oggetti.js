@@ -1,4 +1,6 @@
 /* OGGETTI IN VENDITA: il primo della lista compare per primo.
+   id:      OBBLIGATORIO, unico, massimo 38 caratteri. Attiva da solo le statistiche dell'oggetto
+            (Vista / Telegram / Video) e il suo link diretto. Non cambiarlo dopo: il conteggio ripartirebbe da zero.
    tipo:    "sealed" | "singole" | "gradate" | "lotti" | "accessori"
    lingua:  "it" = italiano, "jp" = giapponese, "cn" = cinese (mostra la bandierina)
    stato:   condizione, es. "Near Mint", "Played" (facoltativo)

@@ -32,5 +32,31 @@ const OGGETTI = [
     descrizione: "Collezione Premium dedicata a Zoroark di Hisui.",
     contenuto: ["2 carte promo: Zoroark di Hisui V e V ASTRO", "Carta gigante Zoroark di Hisui V ASTRO", "Buste di espansione Spada e Scudo", "Spilla di Zoroark di Hisui", "Segnalino V ASTRO"],
     parole: "hisuian zoroark vstar premium collection box sigillato pokemon origine perduta"
+  },
+  {
+    id: "lotto-1",
+    tipo: "lotti",
+    titolo: "Lotto 1: 27 carte con Mega Scrafty ex e Roserade di Camilla",
+    set: "",
+    lingua: "it",
+    prezzo: 22,
+    venduto: false,
+    foto: ["store/lotto-1.webp"],
+    descrizione: "Lotto di 27 carte, si vende intero. Ricevi le carte in foto.",
+    contenuto: ["14 full art e illustrazioni: Peldisabbia ex, Cobalion ex, Avventura di Armonio, Eiscue ex, Mega Scrafty ex, Beedrill ex, Komor, Torre di Interferenza, Roserade di Camilla, Numel, Toxtricity, Zamazenta, Gumshoos, Electivire ex", "13 Pokémon ex: Mega Meganium, Electivire, Stunfisk, Mega Zygarde, Mega Clefable, Mega Skarmory, Gourgeist, Cobalion, Mega Lucario, Kyurem Nero, Mewtwo del Team Rocket, Archaludon, Lapras"],
+    parole: "lotto carte pokemon full art illustrazione rara"
+  },
+  {
+    id: "lotto-2",
+    tipo: "lotti",
+    titolo: "Lotto 2: 25 carte con Mega Zygarde ex ed Exeggutor di Alola ex",
+    set: "",
+    lingua: "it",
+    prezzo: 22,
+    venduto: false,
+    foto: ["store/lotto-2.webp"],
+    descrizione: "Lotto di 25 carte, si vende intero. Ricevi le carte in foto.",
+    contenuto: ["12 full art e illustrazioni: Watchog, Mega Zygarde ex, Cramorant, Milas del Team Rocket, Exeggutor di Alola ex, Spewpa, Cobalion ex, Carbink, Froakie, Hydrapple, Gourgeist ex, Mismagius ex", "13 Pokémon ex: Cobalion, Mismagius, Mega Manectric, Terapagos, Mega Skarmory, Salazzle, Mega Lopunny, Nidoking del Team Rocket, Arboliva, Slaking, Mega Dragalge, Mandibuzz, Rotom"],
+    parole: "lotto carte pokemon full art illustrazione rara"
   }
 ];

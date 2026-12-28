@@ -48,6 +48,7 @@ main{padding-block:16px 48px}
 .open:focus-visible{outline-offset:-3px}
 .pic{position:relative;display:block;aspect-ratio:1;background:#fff}
 .pic img{width:100%;height:100%;object-fit:contain;padding:6px;display:block}
+.lotti .pic img{object-fit:cover;padding:0}
 .sold .pic img{opacity:.4}
 .soldtag{position:absolute;left:10px;top:10px;padding:4px 12px;border-radius:999px;background:var(--dark);color:#fff;font-weight:800;font-size:13px}
 .txt{display:flex;flex-direction:column;gap:4px;flex:1;padding:12px 12px 10px}
@@ -69,7 +70,10 @@ body:has(dialog[open]){overflow:hidden}
 .x{position:absolute;right:12px;top:12px;z-index:2;width:44px;height:44px;border-radius:50%;border:0;background:var(--dark);display:grid;place-items:center}
 .x svg{width:20px;height:20px;stroke:#fff;stroke-width:3;stroke-linecap:round}
 .gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;background:#fff;scrollbar-width:none}
-.gal img{flex:0 0 100%;width:100%;aspect-ratio:1;max-height:52dvh;object-fit:contain;scroll-snap-align:start;padding:10px}
+.gal a{flex:0 0 100%;scroll-snap-align:start}
+.gal img{display:block;width:100%;aspect-ratio:1;max-height:52dvh;object-fit:contain;padding:10px}
+.lotti .gal{background:#1a1a1a}.lotti .gal img{aspect-ratio:auto;padding:0}
+.zoom{font-size:14px;color:var(--mute);padding:10px 18px 0}
 .thumbs{display:flex;gap:8px;padding:12px 18px 0}
 .thumbs button{width:60px;height:60px;padding:3px;border-radius:10px;border:3px solid transparent;background:#fff}
 .thumbs button[aria-current=true]{border-color:var(--acc)}
@@ -134,7 +138,7 @@ function draw(){
   });
   document.querySelectorAll("#chips button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.t?sel.has(b.dataset.t):!sel.size));
   $("#num").textContent=list.length?`${list.length} ${list.length===1?"oggetto":"oggetti"}`:"";
-  $("#grid").innerHTML=list.map(o=>`<article class="item${o.venduto?" sold":""}">
+  $("#grid").innerHTML=list.map(o=>`<article class="item ${esc(o.tipo)}${o.venduto?" sold":""}">
     <button class="open" type="button" data-id="${esc(o.id)}">
       <span class="pic"><img src="${esc(o.foto[0])}" alt="" loading="lazy">${o.venduto?'<span class="soldtag">Venduto</span>':""}</span>
       <span class="txt"><span class="type">${esc(TIPI[o.tipo])}${lang(o)}</span><span class="name">${esc(o.titolo)}</span><span class="price">${price(o)}</span></span>
@@ -154,11 +158,11 @@ const dlg=$("#dlg");
 function show(id){
   const o=OGGETTI.find(x=>x.id===id); if(!o){if(dlg.open)dlg.close();return;}
   dlg.innerHTML=`<button class="x" type="button" aria-label="Chiudi"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
-    <div class="gal" tabindex="0" aria-label="Foto">${o.foto.map((f,i)=>`<img src="${esc(f)}" alt="${esc(o.titolo)}, foto ${i+1}">`).join("")}</div>
+    <div class="gal" tabindex="0" aria-label="Foto">${o.foto.map((f,i)=>`<a href="${esc(f)}" target="_blank" rel="noopener"><img src="${esc(f)}" alt="${esc(o.titolo)}, foto ${i+1}: apri a grandezza intera"></a>`).join("")}</div>
     ${o.foto.length>1?`<div class="thumbs">${o.foto.map((f,i)=>`<button type="button" data-i="${i}" aria-label="Foto ${i+1}" aria-current="${!i}"><img src="${esc(f)}" alt=""></button>`).join("")}</div>`:""}
-    <div class="info"><span class="type">${esc(TIPI[o.tipo])}${o.set?" · "+esc(o.set):""}${lang(o)}</span><h2 id="dT">${esc(o.titolo)}</h2><p class="price">${price(o)}</p>
+    ${o.tipo==="lotti"?`<p class="zoom">Tocca la foto per ingrandirla.</p>`:""}<div class="info"><span class="type">${esc(TIPI[o.tipo])}${o.set?" · "+esc(o.set):""}${lang(o)}</span><h2 id="dT">${esc(o.titolo)}</h2><p class="price">${price(o)}</p>
     ${o.descrizione?`<p>${esc(o.descrizione)}</p>`:""}${o.contenuto?.length?`<ul>${o.contenuto.map(c=>`<li>${esc(c)}</li>`).join("")}</ul>`:""}${cta(o,"Scrivimi su Telegram")}</div>`;
-  if(!dlg.open)dlg.showModal(); dlg.scrollTop=0;
+  dlg.className=o.tipo; if(!dlg.open)dlg.showModal(); dlg.scrollTop=0;
   const g=dlg.querySelector(".gal");
   g.addEventListener("scroll",()=>{const n=Math.round(g.scrollLeft/g.clientWidth);dlg.querySelectorAll(".thumbs button").forEach((b,i)=>b.setAttribute("aria-current",i===n));},{passive:true});
 }

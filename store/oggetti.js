@@ -173,6 +173,20 @@ const OGGETTI = [
     parole: "dragonball dbz black goku rose promo bandai carta giappone japan"
   },
   {
+    id: "rayquaza-ex-30-85-124",
+    tipo: "singole",
+    titolo: "Rayquaza EX 85/124 30° Anniversario",
+    set: "30° Anniversario",
+    lingua: "it",
+    sfondo: "scuro",
+    prezzo: 22.90,
+    venduto: false,
+    foto: ["store/rayquaza-ex-30-1.webp", "store/rayquaza-ex-30-2.webp", "store/rayquaza-ex-30-3.webp"],
+    descrizione: "Rayquaza EX con il timbro Pikachu del 30° Anniversario. La seconda e la terza foto mostrano la carta in vendita, fronte e retro.",
+    contenuto: [],
+    parole: "carta pokemon 30 anni 30th celebration trentesimo drago ristampa"
+  },
+  {
     id: "moltres-fossil-12-62",
     tipo: "singole",
     titolo: "Moltres Holo Fossil 12/62",

@@ -160,6 +160,19 @@ const OGGETTI = [
     parole: "spille pin badge eeveelution sylveon umbreon vaporeon leafeon pacchetto bustina chinese cina sigillato pokemon evoluzioni prismatiche"
   },
   {
+    id: "collezione-mewtwo-team-rocket",
+    tipo: "sealed",
+    titolo: "Collezione Mewtwo ex del Team Rocket",
+    set: "Scarlatto e Violetto",
+    lingua: "it",
+    prezzo: 29.90,
+    venduto: false,
+    foto: ["store/mewtwo-team-rocket-1.webp"],
+    descrizione: "Collezione sigillata con Mewtwo ex del Team Rocket e Giovanni.",
+    contenuto: ["4 buste di espansione", "3 carte promozionali, tra cui Mewtwo ex del Team Rocket e Giovanni del Team Rocket", "1 carta gigante", "1 adesivo"],
+    parole: "box cofanetto pokemon rocket giovanni jumbo promo sigillato"
+  },
+  {
     id: "goku-black-sdvp-040",
     tipo: "singole",
     titolo: "Goku Black SDVP-040 CP",

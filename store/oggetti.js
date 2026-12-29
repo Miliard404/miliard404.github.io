@@ -178,6 +178,7 @@ const OGGETTI = [
     titolo: "Rayquaza EX 85/124 30° Anniversario",
     set: "30° Anniversario",
     lingua: "it",
+    stato: "Near Mint",
     sfondo: "scuro",
     prezzo: 22.90,
     venduto: false,

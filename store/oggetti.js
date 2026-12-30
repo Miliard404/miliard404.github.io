@@ -8,7 +8,7 @@
    prezzo:  numero in euro (es. 120 oppure 33.90, con il punto), oppure null = "Prezzo in chat"
    prezzoPieno: prezzo barrato, per gli sconti (facoltativo)
    notaPrezzo:  riga sotto il prezzo, es. "Prezzo community" (facoltativo)
-   prenotato: true mette le foto in bianco e nero con l'etichetta "Prenotato" (facoltativo)
+   prenotato: true mette tutto l'oggetto in bianco e nero con l'etichetta "Prenotato" e disattiva il pulsante (facoltativo)
    venduto: true mostra l'etichetta "Venduto" e toglie il pulsante
    foto:    file nella cartella store/
    video:   link a un video di apertura (facoltativo)

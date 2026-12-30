@@ -51,7 +51,8 @@ main{padding-block:16px 48px}
 .lotti .pic img{object-fit:cover;padding:0}
 .scuro .pic,.scuro .gal{background:#29292b}.scuro .pic img,.scuro .gal img{padding:0}
 .sold .pic img{opacity:.4}
-.booked .pic img,.booked .gal img,.booked .thumbs img{filter:grayscale(1)}
+/* prenotato: tutto in bianco e nero tranne la chip */
+.booked .pic img,.booked .open>:not(.pic),.booked .gal img,.booked .thumbs,.booked .info{filter:grayscale(1)}
 .booktag{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-14deg);padding:7px 18px;border-radius:999px;background:var(--acc);color:var(--dark);border:3px solid var(--dark);font-weight:800;font-size:17px;line-height:1.2;white-space:nowrap;pointer-events:none}
 .gal a{position:relative}.gal .booktag{font-size:28px;padding:10px 28px}
 .soldtag{position:absolute;left:10px;top:10px;padding:4px 12px;border-radius:999px;background:var(--dark);color:#fff;font-weight:800;font-size:13px}
@@ -74,6 +75,7 @@ main{padding-block:16px 48px}
 .info .pnote{font-size:15px;margin-top:-6px}
 .accessori .pic img,.accessori .gal img{padding:0;object-fit:cover}
 .tg{display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;margin:0 12px 12px;border-radius:12px;background:#1b7fb3;color:#fff;font-weight:800;text-decoration:none}
+.tg:disabled{width:calc(100% - 24px);border:0;font:inherit;font-weight:800;background:#5a5a5c;color:#c4c4c6;cursor:not-allowed}.tg:disabled svg{fill:#c4c4c6}.info .tg:disabled{width:100%}
 .tg svg{width:19px;height:19px;fill:#fff;flex:none}
 .none{padding:36px 20px;border-radius:16px;background:var(--card);text-align:center}
 .none button{margin-top:14px;min-height:46px;padding:0 20px;border-radius:12px;border:0;background:var(--acc);color:var(--dark);font-weight:800}
@@ -141,8 +143,8 @@ const price=o=>o.venduto?"Venduto":o.prezzo==null?"Prezzo in chat":Number(o.prez
 const euro=n=>Number(n).toLocaleString("it-IT",{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2})+" €";
 const priceHtml=o=>`<span class="price">${!o.venduto&&o.prezzoPieno?`<s aria-label="Prezzo pieno ${euro(o.prezzoPieno)}">${euro(o.prezzoPieno)}</s> `:""}${price(o)}</span>${!o.venduto&&o.notaPrezzo?`<span class="pnote${o.prezzoPieno?" sconto":""}">${esc(o.notaPrezzo)}</span>`:""}`;
 const booked=o=>o.prenotato&&!o.venduto, bookTag=o=>booked(o)?`<span class="booktag">Prenotato</span>`:"";
-const link=o=>`https://t.me/${TELEGRAM}?text=${encodeURIComponent(`Ciao Miliard! Mi interessa "${o.titolo}" che ho visto sul tuo sito. ${booked(o)?"So che è prenotato: mi avvisi se torna disponibile?":"È ancora disponibile?"}`)}`;
-const cta=(o,t)=>o.venduto?"":`<a class="tg" href="${esc(link(o))}" target="_blank" rel="noopener" data-id="${esc(o.id)}">${TG}${t}</a>`;
+const link=o=>`https://t.me/${TELEGRAM}?text=${encodeURIComponent(`Ciao Miliard! Mi interessa "${o.titolo}" che ho visto sul tuo sito. È ancora disponibile?`)}`;
+const cta=(o,t)=>o.venduto?"":booked(o)?`<button class="tg" type="button" disabled>${TG}${t}</button>`:`<a class="tg" href="${esc(link(o))}" target="_blank" rel="noopener" data-id="${esc(o.id)}">${TG}${t}</a>`;
 /* Umami accetta nomi di massimo 50 caratteri; se lo script non è ancora pronto si aspetta il caricamento */
 const track=(n,d,again)=>{try{if(window.umami)umami.track(n.slice(0,50),d);else if(!again&&document.readyState!=="complete")addEventListener("load",()=>track(n,d,true),{once:true});}catch(_){}};
 

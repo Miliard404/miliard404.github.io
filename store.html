@@ -51,6 +51,9 @@ main{padding-block:16px 48px}
 .lotti .pic img{object-fit:cover;padding:0}
 .scuro .pic,.scuro .gal{background:#29292b}.scuro .pic img,.scuro .gal img{padding:0}
 .sold .pic img{opacity:.4}
+.booked .pic img,.booked .gal img,.booked .thumbs img{filter:grayscale(1)}
+.booktag{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-14deg);padding:7px 18px;border-radius:999px;background:var(--acc);color:var(--dark);border:3px solid var(--dark);font-weight:800;font-size:17px;line-height:1.2;white-space:nowrap;pointer-events:none}
+.gal a{position:relative}.gal .booktag{font-size:28px;padding:10px 28px}
 .soldtag{position:absolute;left:10px;top:10px;padding:4px 12px;border-radius:999px;background:var(--dark);color:#fff;font-weight:800;font-size:13px}
 .txt{display:flex;flex-direction:column;gap:4px;flex:1;padding:12px 12px 10px}
 .type{font-size:13px;font-weight:700;color:var(--mute)}
@@ -137,7 +140,8 @@ const lang=o=>LINGUE[o.lingua]?`<span class="lang" title="Lingua: ${LINGUE[o.lin
 const price=o=>o.venduto?"Venduto":o.prezzo==null?"Prezzo in chat":Number(o.prezzo).toLocaleString("it-IT",{minimumFractionDigits:o.prezzo%1?2:0,maximumFractionDigits:2})+" €";
 const euro=n=>Number(n).toLocaleString("it-IT",{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2})+" €";
 const priceHtml=o=>`<span class="price">${!o.venduto&&o.prezzoPieno?`<s aria-label="Prezzo pieno ${euro(o.prezzoPieno)}">${euro(o.prezzoPieno)}</s> `:""}${price(o)}</span>${!o.venduto&&o.notaPrezzo?`<span class="pnote${o.prezzoPieno?" sconto":""}">${esc(o.notaPrezzo)}</span>`:""}`;
-const link=o=>`https://t.me/${TELEGRAM}?text=${encodeURIComponent(`Ciao Miliard! Mi interessa "${o.titolo}" che ho visto sul tuo sito. È ancora disponibile?`)}`;
+const booked=o=>o.prenotato&&!o.venduto, bookTag=o=>booked(o)?`<span class="booktag">Prenotato</span>`:"";
+const link=o=>`https://t.me/${TELEGRAM}?text=${encodeURIComponent(`Ciao Miliard! Mi interessa "${o.titolo}" che ho visto sul tuo sito. ${booked(o)?"So che è prenotato: mi avvisi se torna disponibile?":"È ancora disponibile?"}`)}`;
 const cta=(o,t)=>o.venduto?"":`<a class="tg" href="${esc(link(o))}" target="_blank" rel="noopener" data-id="${esc(o.id)}">${TG}${t}</a>`;
 /* Umami accetta nomi di massimo 50 caratteri; se lo script non è ancora pronto si aspetta il caricamento */
 const track=(n,d,again)=>{try{if(window.umami)umami.track(n.slice(0,50),d);else if(!again&&document.readyState!=="complete")addEventListener("load",()=>track(n,d,true),{once:true});}catch(_){}};
@@ -154,9 +158,9 @@ function draw(){
   });
   document.querySelectorAll("#chips button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.t===sel));
   $("#num").textContent=list.length?`${list.length} ${list.length===1?"oggetto":"oggetti"}`:"";
-  $("#grid").innerHTML=list.map(o=>`<article class="item ${esc(o.tipo)} ${esc(o.sfondo||"")}${o.venduto?" sold":""}">
+  $("#grid").innerHTML=list.map(o=>`<article class="item ${esc(o.tipo)} ${esc(o.sfondo||"")}${o.venduto?" sold":booked(o)?" booked":""}">
     <button class="open" type="button" data-id="${esc(o.id)}">
-      <span class="pic"><img src="${esc(o.foto[0])}" alt="" loading="lazy">${o.venduto?'<span class="soldtag">Venduto</span>':""}</span>
+      <span class="pic"><img src="${esc(o.foto[0])}" alt="" loading="lazy">${o.venduto?'<span class="soldtag">Venduto</span>':bookTag(o)}</span>
       <span class="txt"><span class="type">${esc(TIPI[o.tipo])}${lang(o)}</span><span class="name">${esc(o.titolo)}</span>${o.stato?`<span class="state">Stato: ${esc(o.stato)}</span>`:""}${priceHtml(o)}${o.venduto?"":`<span class="ship">Ritiro a mano a Roma o Milano, o spedizione</span>`}</span>
     </button>${cta(o,"Scrivimi")}</article>`).join("");
   $("#none").hidden=!!list.length;
@@ -174,11 +178,11 @@ const dlg=$("#dlg");
 function show(id){
   const o=OGGETTI.find(x=>x.id===id); if(!o){if(dlg.open)dlg.close();return;}
   dlg.innerHTML=`<button class="x" type="button" aria-label="Chiudi"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
-    <div class="gal" tabindex="0" aria-label="Foto">${o.foto.map((f,i)=>`<a href="${esc(f)}" target="_blank" rel="noopener"><img src="${esc(f)}" alt="${esc(o.titolo)}, foto ${i+1}: apri a grandezza intera"></a>`).join("")}</div>
+    <div class="gal" tabindex="0" aria-label="Foto">${o.foto.map((f,i)=>`<a href="${esc(f)}" target="_blank" rel="noopener"><img src="${esc(f)}" alt="${esc(o.titolo)}, foto ${i+1}: apri a grandezza intera">${bookTag(o)}</a>`).join("")}</div>
     ${o.foto.length>1?`<div class="thumbs">${o.foto.map((f,i)=>`<button type="button" data-i="${i}" aria-label="Foto ${i+1}" aria-current="${!i}"><img src="${esc(f)}" alt=""></button>`).join("")}</div>`:""}
     ${o.tipo==="lotti"||o.stato?`<p class="zoom">Tocca la foto per ingrandirla.</p>`:""}<div class="info"><span class="type">${esc(TIPI[o.tipo])}${o.set?" · "+esc(o.set):""}${lang(o)}</span><h2 id="dT">${esc(o.titolo)}</h2>${priceHtml(o)}${o.stato?`<p><strong>Stato: ${esc(o.stato)}</strong></p>`:""}
     ${o.descrizione?`<p>${esc(o.descrizione)}</p>`:""}${o.contenuto?.length?`<ul>${o.contenuto.map(c=>`<li>${esc(c)}</li>`).join("")}</ul>`:""}${o.video?`<a class="vid" href="${esc(o.video)}" target="_blank" rel="noopener" data-id="${esc(o.id)}"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></svg>Guarda l'apertura dimostrativa</a>`:""}${o.venduto?"":`<p class="ritiro"><strong>Consegna:</strong> puoi ritirarlo a mano a Roma o Milano, oppure organizziamo la spedizione.</p>`}${cta(o,"Scrivimi su Telegram")}</div>`;
-  dlg.className=o.tipo+" "+(o.sfondo||""); if(!dlg.open){dlg.showModal();track("Vista: "+o.id,{titolo:o.titolo,prezzo:o.prezzo});} dlg.scrollTop=0;
+  dlg.className=o.tipo+" "+(o.sfondo||"")+(booked(o)?" booked":""); if(!dlg.open){dlg.showModal();track("Vista: "+o.id,{titolo:o.titolo,prezzo:o.prezzo});} dlg.scrollTop=0;
   const g=dlg.querySelector(".gal");
   g.addEventListener("scroll",()=>{const n=Math.round(g.scrollLeft/g.clientWidth);dlg.querySelectorAll(".thumbs button").forEach((b,i)=>b.setAttribute("aria-current",i===n));},{passive:true});
 }

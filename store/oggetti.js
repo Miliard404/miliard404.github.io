@@ -142,6 +142,7 @@ const OGGETTI = [
     prezzo: 29.90,
     venduto: false,
     foto: ["store/gem-pack-vol-7-1.webp"],
+    video: "https://www.instagram.com/share/FAzY3sHp3",
     descrizione: "Box Pokémon Gem Pack Vol. 7 in cinese semplificato, con Psyduck.",
     contenuto: ["18 buste da 4 carte, tutte olografiche"],
     parole: "chinese cina gem 7 booster box display misty sigillato pokemon"

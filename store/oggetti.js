@@ -74,7 +74,7 @@ const OGGETTI = [
     titolo: "Set Allenatore Fuoriclasse Destino di Paldea",
     set: "Scarlatto e Violetto",
     lingua: "it",
-    prezzo: 159.90,
+    prezzo: 129.90,
     venduto: false,
     foto: ["store/etb-destino-paldea-1.webp"],
     descrizione: "ETB di Destino di Paldea con Mimikyu.",

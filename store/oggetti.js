@@ -82,6 +82,19 @@ const OGGETTI = [
     parole: "etb elite trainer box paldean fates mimikyu box sigillato pokemon scarlet violet"
   },
   {
+    id: "etb-scintille-folgoranti",
+    tipo: "sealed",
+    titolo: "Set Allenatore Fuoriclasse Scintille Folgoranti",
+    set: "Scarlatto e Violetto",
+    lingua: "it",
+    prezzo: 119.90,
+    venduto: false,
+    foto: ["store/etb-scintille-folgoranti-1.webp"],
+    descrizione: "ETB di Scintille Folgoranti con Pikachu.",
+    contenuto: ["9 buste di espansione Scintille Folgoranti", "1 carta promo", "65 bustine protettive", "Accessori di gioco"],
+    parole: "etb elite trainer box surging sparks pikachu teracristal box sigillato pokemon scarlet violet"
+  },
+  {
     id: "mini-tin-151-meowth-hitmonchan",
     tipo: "sealed",
     titolo: "Mini Tin 151 Meowth e Hitmonchan",
